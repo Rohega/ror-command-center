@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DATABASE_HOST", "db") %>
+  port: <%= ENV.fetch("DATABASE_PORT", 5432) %>
+  username: <%= ENV["DATABASE_USERNAME"] %>
+  password: <%= ENV["DATABASE_PASSWORD"] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+
+development:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME", "legacy_app") %>_development
+
+test:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME", "legacy_app") %>_test
+
+production:
+  <<: *default
+  database: <%= ENV.fetch("DATABASE_NAME", "legacy_app") %>_production

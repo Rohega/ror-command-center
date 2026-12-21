@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+# RoR Command Center — imagen base para apps Rails legacy en Ruby 2.7.x
+#
+# Parte de la imagen oficial ruby:2.7.8-bullseye, que ya trae Ruby 2.7 compilado con
+# OpenSSL 1.1 y zlib funcionando (no se compila Ruby desde fuente).
+#
+# Debian 11 (bullseye) está archivado: el 2026-12-21 deb.debian.org/debian-security
+# devolvía 404 para paquetes de bullseye-security. Por eso se reescriben las fuentes
+# de apt hacia archive.debian.org.
+FROM ruby:2.7.8-bullseye
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\ndeb http://archive.debian.org/debian bullseye-updates main\n' > /etc/apt/sources.list \
+ && printf 'Acquire::Check-Valid-Until "false";\n' > /etc/apt/apt.conf.d/99archive \
+ && apt-get update -qq \
+ && apt-get install -y --no-install-recommends \
+      build-essential \
+      git \
+      curl \
+      ca-certificates \
+      shared-mime-info \
+      nodejs \
+      default-libmysqlclient-dev \
+      default-mysql-client \
+      libpq-dev \
+      postgresql-client \
+      libsqlite3-dev \
+      libxml2-dev \
+      libxslt1-dev \
+      libyaml-dev \
+      imagemagick \
+ && rm -rf /var/lib/apt/lists/*
+
+# Comprobación durante el build: zlib y OpenSSL deben cargar. (Fallo conocido al
+# compilar Ruby 2.5.9 a mano: ext/zlib no enlazaba porque libz.a no se construyó con -fPIC.)
+RUN ruby -rzlib -ropenssl -e 'puts "ruby #{RUBY_VERSION} zlib #{Zlib::VERSION} #{OpenSSL::OPENSSL_VERSION}"'
+
+WORKDIR /app
+# Las gemas se instalan en un volumen por proyecto, fuera del código de la app.
+ENV BUNDLE_PATH=/usr/local/bundle \
+    BUNDLE_JOBS=4 \
+    BUNDLE_RETRY=3
+EXPOSE 3000

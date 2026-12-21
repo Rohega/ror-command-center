@@ -1,0 +1,103 @@
+# RoR Command Center — docker-compose para apps Rails legacy EXISTENTES.
+#
+# No se usa a mano normalmente: lib/rorcc/docker-legacy/legacy-up.sh genera el .env
+# (tmp/rorcc-docker-legacy/.env dentro de la app) y llama a este archivo.
+#
+# Variables (todas con valor por defecto):
+#   RUBY_MINOR      2.4 | 2.5 | 2.7            -> elige templates/Dockerfile.ruby-<versión>
+#   RAILS_PORT      puerto del host para la app (3000)
+#   DB_SERVICE      postgres | mysql           -> activa el perfil correspondiente
+#   DB_PORT         puerto del host para la BD (5433 postgres / 3307 mysql)
+#   APP_PATH        ruta absoluta de la app legacy en el host
+#   DB_NAME         prefijo de las bases (<DB_NAME>_development / <DB_NAME>_test)
+#   DB_PASSWORD     contraseña de la BD
+#   COMPOSE_PROFILES = DB_SERVICE (lo pone legacy-up.sh)
+name: ${COMPOSE_PROJECT_NAME:-rorcc-legacy}
+
+x-web-env: &web-env
+  RAILS_ENV: ${RAILS_ENV:-development}
+  DB_SERVICE: ${DB_SERVICE:-postgres}
+  DATABASE_HOST: db
+  DATABASE_NAME: ${DB_NAME:-legacy_app}
+  DATABASE_USERNAME: ${DB_USER:-legacy}
+  DATABASE_PASSWORD: ${DB_PASSWORD:-legacy}
+  DATABASE_PORT: ${DB_INTERNAL_PORT:-5432}
+  HOST_UID: ${HOST_UID:-}
+  HOST_GID: ${HOST_GID:-}
+
+services:
+  web:
+    build:
+      context: ./templates
+      dockerfile: Dockerfile.ruby-${RUBY_MINOR:-2.5}
+    image: rorcc-legacy-ruby:${RUBY_MINOR:-2.5}
+    working_dir: /app
+    volumes:
+      - ${APP_PATH:?Define APP_PATH con la ruta de la app legacy}:/app
+      - bundle:/usr/local/bundle
+      - ./legacy-entrypoint.sh:/usr/local/bin/rorcc-legacy-entrypoint:ro
+      # database.yml generado para Docker; tapa el de la app solo dentro del contenedor.
+      - ${DB_CONFIG_FILE:-./templates/database.postgres.yml}:/app/config/database.yml:ro
+    ports:
+      - "${RAILS_PORT:-3000}:3000"
+    environment: *web-env
+    # Red bridge por defecto (docker0): ver networks al final.
+    network_mode: bridge
+    # En docker0 no hay DNS interno de Compose, y el DNS del host puede responder
+    # con IP ficticias a nombres inexistentes (aquí "db" -> 198.18.128.17). Por eso
+    # legacy-up.sh obtiene la IP del contenedor de BD y la fija en /etc/hosts.
+    extra_hosts:
+      - "db:${DB_CONTAINER_IP:-127.0.0.1}"
+    entrypoint: ["/usr/local/bin/rorcc-legacy-entrypoint"]
+    command: ["bash"]
+    stdin_open: true
+    tty: false
+
+  # PostgreSQL. La app llega a él como "db" vía extra_hosts (IP fijada por legacy-up.sh).
+  db:
+    profiles: ["postgres"]
+    image: ${POSTGRES_IMAGE:-postgres:13}
+    network_mode: bridge
+    environment:
+      POSTGRES_USER: ${DB_USER:-legacy}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-legacy}
+      POSTGRES_DB: ${DB_NAME:-legacy_app}_development
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  db-mysql:
+    profiles: ["mysql"]
+    image: ${MYSQL_IMAGE:-mysql:5.7}
+    network_mode: bridge
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-legacy}
+      MYSQL_DATABASE: ${DB_NAME:-legacy_app}_development
+    ports:
+      - "${DB_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD:-legacy}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  bundle:
+  pg_data:
+  mysql_data:
+
+# Red: todos los servicios usan la red bridge por defecto de Docker (docker0) en
+# lugar de una red propia de Compose. Motivo (comprobado el 2026-12-21 en este host):
+# conviven iptables-nft e iptables-legacy; iptables-legacy tiene FORWARD DROP y solo
+# acepta tráfico reenviado de docker0, así que en las redes propias de Compose
+# (br-*) el tráfico saliente se descarta: rubygems.org falla con "no such name" y
+# cualquier conexión TCP externa falla. En docker0 sí funciona.
