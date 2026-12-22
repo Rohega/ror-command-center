@@ -134,6 +134,23 @@ agent under .ai/agents/, the skill under .ai/skills/, and relevant standards.
 Follow collaboration: ask → options → draft → wait for my approval before writes.
 ```
 
+## Plugin (every Rails project)
+
+From Claude Code:
+
+```text
+/plugin marketplace add Rohega/ror-command-center
+/plugin install ror-command-center@ror-command-center
+```
+
+That loads the canonical skills in `.ai/skills/` and the specialists in
+`.claude/agents/`. It does not install the `rorcc` CLI or
+`lib/rorcc/docker-legacy/`. The setup above is still the per-repo install, for
+an app that has its own `.ai/`.
+
+Update, local validate, and what the plugin does not include:
+[../how-to/install-plugins.md](../how-to/install-plugins.md).
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |

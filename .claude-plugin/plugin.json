@@ -1,0 +1,34 @@
+{
+  "name": "ror-command-center",
+  "displayName": "RoR Command Center",
+  "description": "Ruby on Rails skills, coding rules, and specialist agents for any Rails app. Loads RoR Command Center without copying it into each repository.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Rohega",
+    "url": "https://github.com/Rohega"
+  },
+  "homepage": "https://github.com/Rohega/ror-command-center",
+  "repository": "https://github.com/Rohega/ror-command-center",
+  "license": "MIT",
+  "keywords": [
+    "rails",
+    "ruby",
+    "ruby-on-rails",
+    "hotwire",
+    "skills",
+    "agents",
+    "standards"
+  ],
+  "skills": "./.ai/skills",
+  "agents": [
+    "./.claude/agents/aws-devops-engineer.md",
+    "./.claude/agents/backend-rails-developer.md",
+    "./.claude/agents/documentation-writer.md",
+    "./.claude/agents/frontend-react-inertia-developer.md",
+    "./.claude/agents/product-owner.md",
+    "./.claude/agents/qa-engineer.md",
+    "./.claude/agents/rails-architect.md",
+    "./.claude/agents/security-reviewer.md"
+  ],
+  "hooks": "./plugin/claude/hooks.json"
+}

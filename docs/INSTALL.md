@@ -10,6 +10,10 @@ This guide explains how to add the framework to a new or existing project using 
 For a beginner walkthrough of all routes (A / Ollama / Docker), see the
 [User Manual](USER-MANUAL.md). Documentation map: [docs/README.md](README.md).
 
+To use the skills, rules, and agents in every Rails project without copying
+`.ai/` into each one, install the Cursor / Claude Code plugin instead of Path A:
+[how-to/install-plugins.md](how-to/install-plugins.md). Path A below is unchanged.
+
 ## Prerequisites
 
 - Git and Bash
