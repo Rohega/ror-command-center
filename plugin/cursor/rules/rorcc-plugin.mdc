@@ -1,0 +1,16 @@
+---
+description: RoR Command Center plugin root. Canonical .ai files ship with the plugin and apply to any Rails app that does not already vendor them.
+alwaysApply: true
+---
+
+# RoR Command Center plugin
+
+This plugin packages RoR Command Center for any Ruby on Rails project.
+
+Canonical skills, standards, agents, workflows, and templates are in this plugin under `.ai/`. Cursor rules are `.cursor/rules/`. Cursor subagents are `.cursor/agents/`. The plugin root is the directory that contains `.cursor-plugin/plugin.json`.
+
+When the open project already contains `.ai/`, that per-repo copy is the source of truth. Otherwise read `.ai/` from the plugin root. A path such as `.ai/standards/security.md` that is missing from the project is the same file inside the plugin.
+
+The `rorcc` CLI, `install.sh`, and `lib/rorcc/docker-legacy/` are not part of the plugin. They run only on a machine that has this repository checked out.
+
+Per-repo `./install.sh` is unchanged. Do not copy `.ai/` into an app only to invoke a skill this plugin already loaded.

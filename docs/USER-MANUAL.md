@@ -131,6 +131,12 @@ cd ror-command-center && git pull
 ./install.sh --force --backup /ruta/a/tu-proyecto
 ```
 
+**Alternativa — plugin, sin copiar el framework.** Para usar skills, rules y
+agents en cualquier proyecto Rails sin correr `install.sh` en cada repo, instala
+el plugin de Cursor o de Claude Code:
+[how-to/install-plugins.md](how-to/install-plugins.md).
+El CLI `rorcc` y `lib/rorcc/docker-legacy/` no van dentro del plugin.
+
 ### 3.2 Ruta B — IA local con Ollama (`rorcc`)
 
 Corre los especialistas en tu propia PC, sin nube ni costo por token.

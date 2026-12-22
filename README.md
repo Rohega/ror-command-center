@@ -17,6 +17,7 @@ only.
 | I want to… | Go to | Needs Ollama? |
 |------------|-------|---------------|
 | Use the framework in my existing Rails project with Cursor / Claude | [Installation](#installation-path-a) | No |
+| Use the skills and rules in every Rails project without copying `.ai/` | [Install the plugin](docs/how-to/install-plugins.md) | No |
 | Run the AI specialists locally — no cloud, no API keys | [Local AI with Ollama](#local-ai-with-ollama) | Yes |
 | Start a brand-new project with no local Ruby/Rails | [New project with Docker](#new-project-with-docker) | No |
 
@@ -50,6 +51,14 @@ Update later:
 cd ror-command-center && git pull
 ./install.sh --force --backup /path/to/your-project
 ```
+
+---
+
+## Install once as a plugin
+
+Cursor and Claude Code can load the skills, rules, and agents from this repository without copying `.ai/` into each app. Per-repo `./install.sh` stays as it is. The `rorcc` CLI and `lib/rorcc/docker-legacy/` stay on the machine that has the clone.
+
+Guide: [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md).
 
 ---
 
@@ -133,6 +142,7 @@ Spanish copy-paste of the same commands: [User Manual §4.3](docs/USER-MANUAL.md
 |----------|------------|
 | Cursor | [docs/integrations/cursor.md](docs/integrations/cursor.md) |
 | Claude Code | [docs/integrations/claude-code.md](docs/integrations/claude-code.md) |
+| Cursor or Claude Code plugin (any Rails repo) | [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md) |
 | Ollama / `rorcc` | [docs/integrations/ollama.md](docs/integrations/ollama.md) |
 | Codex / Copilot / ChatGPT / Gemini | [docs/integrations/](docs/integrations/) |
 

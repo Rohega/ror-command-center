@@ -141,6 +141,19 @@ approval before writing files.
 > `@.ai/skills/create-feature-spec/SKILL.md`, so the agent reads it directly.
 > Fallback without Task: `Act as the agent in .ai/agents/<id>.yaml …`.
 
+## Plugin (every Rails project)
+
+Install this repository once under `~/.cursor/plugins/local/ror-command-center/`
+and the skills, rules, and agents load in other Rails apps. That does not copy
+`.ai/` into those apps, and it does not install the `rorcc` CLI or
+`lib/rorcc/docker-legacy/`.
+
+This page's quickstart is the per-repo install (`./install.sh`). Both can
+coexist: a project that already has `.ai/` keeps using that copy.
+
+Steps, teammate sharing, and the Marketplace checklist:
+[../how-to/install-plugins.md](../how-to/install-plugins.md).
+
 ## Troubleshooting
 
 | Symptom | Likely cause | Fix |

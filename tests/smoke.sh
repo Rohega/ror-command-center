@@ -748,6 +748,13 @@ FILE_N="$(find "$ROOT/.ai/standards" -name '*.md' | wc -l | tr -d ' ')"
 [ "$((CORE_N + RAILS_N + NEXT_N))" -eq "$FILE_N" ] && ok "every standard is core, rails, or nextjs" || bad "lists $CORE_N+$RAILS_N+$NEXT_N != $FILE_N"
 rm -rf "$RAILS_APP" "$BARE_APP" "$NEXT_APP"
 
+printf '\nplugin manifests:\n'
+if bash "$HERE/plugin-manifest.sh"; then
+  ok "plugin manifests"
+else
+  bad "plugin manifests"
+fi
+
 printf '\n'
 printf '\033[1mResult:\033[0m %d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
