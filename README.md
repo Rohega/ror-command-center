@@ -112,6 +112,7 @@ rorcc runs audit --last 20                  # read-only summary of local run evi
 | Build a feature from idea to deploy | `new-feature` |
 | Plan/execute an AWS release | `aws-deployment` |
 | Document a inherited Rails app first | `legacy-onboarding` |
+| Turn that modernization plan into epics and stories | `legacy-execution-plan` |
 | Handle a production outage | `production-incident` |
 
 `--plan` prints **Declared / Selected / Omitted** units. Reviews whose files do

@@ -434,10 +434,92 @@ DEP_OUT="$(RORCC_LIB_DIR="$ROOT/lib/rorcc" bash -c '
 rm -f "$DEP_STATE"
 
 # Canonical workflows must still preflight clean (stale roster names would fail here).
-for wf_name in new-feature aws-deployment legacy-onboarding production-incident; do
+for wf_name in new-feature aws-deployment legacy-onboarding legacy-execution-plan production-incident; do
   preflight_wf "$ROOT/.ai/workflows/$wf_name.yaml" >/dev/null 2>&1 \
     && ok "preflight $wf_name" || bad "preflight $wf_name failed"
 done
+
+LO_PLAN="$(cd "$ROOT" && "$RORCC" workflow legacy-onboarding --plan 2>&1)"
+printf '%s\n' "$LO_PLAN" | grep -q 'id: discovery' \
+  && printf '%s\n' "$LO_PLAN" | grep -q 'id: inventory' \
+  && printf '%s\n' "$LO_PLAN" | grep -q 'id: risk-assessment' \
+  && printf '%s\n' "$LO_PLAN" | grep -q 'id: reverse-documentation' \
+  && printf '%s\n' "$LO_PLAN" | grep -q 'id: modernization-plan' \
+  && printf '%s\n' "$LO_PLAN" | grep -q 'Selected units: 7' \
+  && ! printf '%s\n' "$LO_PLAN" | grep -q 'create-execution-plan' \
+  && ok "legacy-onboarding keeps its five phases" \
+  || bad "legacy-onboarding plan changed"
+
+EX_PLAN="$(cd "$ROOT" && "$RORCC" workflow legacy-execution-plan --plan 2>&1)"
+printf '%s\n' "$EX_PLAN" | grep -q 'selected: create-execution-plan' \
+  && printf '%s\n' "$EX_PLAN" | grep -q 'Selected units: 1' \
+  && ok "legacy-execution-plan selects one skill" \
+  || bad "legacy-execution-plan: $EX_PLAN"
+
+SAMPLE="$ROOT/examples/legacy-execution-plan/execution-plan-fat-free-crm.md"
+SAMPLE_OUT="$(python3 - "$SAMPLE" <<'PY'
+import re, sys
+text = open(sys.argv[1], encoding="utf-8").read()
+notice = (
+    "This execution plan is a draft derived from an unapproved modernization plan. "
+    "It is not an approved backlog."
+)
+if notice not in text:
+    sys.exit("missing draft notice")
+if re.search(r"(?m)^\*\*Status:\*\* Approved", text):
+    sys.exit("execution plan marked Approved")
+match = re.search(r"```yaml\n(.*)\n```", text, re.S)
+if not match:
+    sys.exit("no yaml fence")
+body = match.group(1)
+if not re.search(r"(?m)^status: draft$", body):
+    sys.exit("yaml status")
+if not re.search(r"(?m)^approval: not_approved$", body):
+    sys.exit("yaml approval")
+if not re.search(r"(?m)^  approved: false$", body):
+    sys.exit("source approved flag")
+stories = re.findall(r"(?m)^  - id: (US-\d+)\s*$", body)
+order = re.findall(r"(?m)^  - (US-\d+)\s*$", body)
+if not stories or set(stories) != set(order) or len(stories) != len(set(order)):
+    sys.exit("story ids and execution_order diverged")
+heads = re.findall(r"(?m)^### (US-\d+) ", text.split("```yaml", 1)[0])
+if heads != stories:
+    sys.exit("markdown headings do not match yaml stories")
+allowed = {"1", "2", "3", "5", "8"}
+current = None
+deps = {}
+seen_estimate = set()
+for line in body.splitlines():
+    found = re.match(r"  - id: (US-\d+)\s*$", line)
+    if found:
+        current = found.group(1)
+        continue
+    if line and not line.startswith(" "):
+        current = None
+        continue
+    if not current:
+        continue
+    estimate = re.match(r"    estimate: (\d+)\s*$", line)
+    if estimate:
+        if estimate.group(1) not in allowed:
+            sys.exit(f"bad estimate {current}")
+        seen_estimate.add(current)
+    dep_line = re.match(r"    depends_on: \[(.*)\]\s*$", line)
+    if dep_line:
+        inner = dep_line.group(1).strip()
+        deps[current] = [] if not inner else [part.strip() for part in inner.split(",")]
+if seen_estimate != set(stories):
+    sys.exit("a story is missing an estimate")
+position = {sid: index for index, sid in enumerate(order)}
+for sid, predecessors in deps.items():
+    for pred in predecessors:
+        if pred not in position or position[pred] >= position[sid]:
+            sys.exit(f"{sid} depends on {pred}, which is not earlier in execution_order")
+PY
+)"
+sample_rc=$?
+[ "$sample_rc" -eq 0 ] && ok "sample execution plan stays a consistent draft" \
+  || bad "sample execution plan: $SAMPLE_OUT"
 
 printf '\nworkflow router:\n'
 route_eval() {

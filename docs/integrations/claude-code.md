@@ -44,6 +44,7 @@ Adapters under `.claude/skills/`. Canonical bodies stay in `.ai/skills/`.
 |---------|-----------------|
 | `/create-feature-spec` | `create-feature-spec` |
 | `/create-user-stories` | `create-user-stories` |
+| `/create-execution-plan` | `create-execution-plan` |
 | `/create-ux-spec` | `create-ux-spec` |
 | `/create-architecture-plan` | `create-architecture-plan` |
 | `/create-api-endpoints` | `create-api-endpoints` |

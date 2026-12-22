@@ -90,11 +90,12 @@ and do not invent omitted ones. Available workflows:
 - New feature → `.ai/workflows/new-feature.yaml`
 - AWS deployment → `.ai/workflows/aws-deployment.yaml`
 - Legacy onboarding → `.ai/workflows/legacy-onboarding.yaml`
+- Legacy execution plan (optional follow-on) → `.ai/workflows/legacy-execution-plan.yaml`
 - Production incident → `.ai/workflows/production-incident.yaml`
 
 ## Invoke the skills
 
-Reusable capabilities live in `.ai/skills/` (e.g. `create-feature-spec`, `ponytail-review`, `security-audit`, `document-user-guide`). Read and follow the relevant `SKILL.md` when the request matches its purpose.
+Reusable capabilities live in `.ai/skills/` (e.g. `create-feature-spec`, `create-execution-plan`, `ponytail-review`, `security-audit`, `document-user-guide`). Read and follow the relevant `SKILL.md` when the request matches its purpose.
 
 ## Notes
 

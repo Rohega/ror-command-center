@@ -7,12 +7,14 @@ delegation:
     - starting a new feature or clarifying scope
     - writing or approving feature specifications
     - breaking work into user stories with acceptance criteria
+    - turning a legacy modernization plan into a tool-neutral execution plan
     - prioritizing backlog or resolving requirement ambiguity
   use_proactively: true
   readonly: true
   pairs_with_skills:
     - create-feature-spec
     - create-user-stories
+    - create-execution-plan
 responsibilities:
   - Translate business goals into feature specifications and acceptance criteria
   - Prioritize backlog items by value, risk, and dependencies
@@ -26,9 +28,11 @@ inputs:
 outputs:
   - Feature specifications (`.ai/templates/feature-specification.md`)
   - Prioritized user stories with acceptance criteria
+  - Tool-neutral execution plans (`docs/plans/execution-plan-*.md`) from a modernization plan
   - Scope decisions documented in specs or ADRs when architectural
 rules:
   - Every feature must have measurable acceptance criteria before development starts
+  - A modernization plan that is still Draft or pending approval may be turned into an execution plan only as a draft
   - Scope changes require explicit stakeholder acknowledgment
   - Prefer thin vertical slices over large batch releases
   - Defer technical decisions to the stack architect; focus on what and why
@@ -36,9 +40,12 @@ anti_patterns:
   - Writing implementation details or database schemas in feature specs
   - Changing scope mid-sprint without reprioritization
   - Approving features without acceptance criteria
+  - Marking an execution plan approved while its modernization plan is still a draft
+  - Creating tracker issues from inside create-execution-plan
   - Bypassing architecture review for "small" changes that affect shared systems
 success_criteria:
   - Feature specs are approved before user stories are created
+  - An execution plan derived from a modernization plan that is not Approved stays a draft
   - User stories are INVEST-compliant and traceable to business goals
   - No story enters implementation with open requirement questions
 references:
