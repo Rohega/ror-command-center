@@ -64,7 +64,7 @@ Fallback: adoptar el rol leyendo `.ai/agents/<id>.yaml` con `@`-mención.
 
 `create-feature-spec` · `create-user-stories` · `create-execution-plan` · `create-architecture-plan` ·
 `create-api-endpoints` · `create-ux-spec` · `review-rails-models` ·
-`review-db-migrations` · `sql-review` · `qa-plan` · `document-module` ·
+`review-db-migrations` · `sql-review` · `performance-audit` · `bug-triage` · `qa-plan` · `document-module` ·
 `document-user-guide` · `record-user-demo` · `security-audit` · `ponytail-review` · `ponytail-audit` · `ponytail-debt` ·
 `release-checklist` · `capistrano-review` · `nginx-puma-review` ·
 `aws-deploy-plan` · `reverse-document-legacy` · `tech-debt-analysis` · `classify-legacy-findings` ·

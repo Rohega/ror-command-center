@@ -35,4 +35,5 @@
 
 - Agent: `.ai/agents/qa-engineer.yaml` (code review responsibilities)
 - Skill: `review-rails-models`, `review-db-migrations`
+- A performance red flag in a diff goes to `performance-audit` (and `sql-review` for one query). A defect with no diff yet goes to `bug-triage`.
 - Standard: `.ai/standards/development.md`

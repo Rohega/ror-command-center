@@ -10,7 +10,7 @@ Turn the review and the runtime report into one classification file. Each findin
 
 **Use when:** `.ai/workflows/legacy-assessment.yaml` reaches phase `classification`, or a person asks to sort an existing legacy review the same way.
 
-**Do not use when:** the work is a production incident, a bug backlog, or a debt-register scan by itself. Incident triage stays `.ai/workflows/production-incident.yaml` phase `triage`. The archived `bug-triage` skill stays archived. `tech-debt-analysis` still owns the debt register.
+**Do not use when:** the work is a production incident, a day-to-day bug, or a debt-register scan by itself. Live outages stay `.ai/workflows/production-incident.yaml`. Day-to-day defects stay `.ai/skills/bug-triage/SKILL.md`. `tech-debt-analysis` still owns the debt register. Do not modify `archive/`.
 
 ## Inputs
 
@@ -48,7 +48,7 @@ Rules:
 
 ## What this borrows
 
-Incident triage and the archived bug-triage skill contribute only the shape: one row per item, a closed label set, and a duplicate flag. They do not contribute severity, sprint assignment, incident command, or file paths under `production/`. Do not sort this file by severity. Group it by change type. Keep source order inside a type.
+Incident triage and the archived game-studio file under `archive/game-studio-original/` contribute only the shape: one row per item, a closed label set, and a duplicate flag. That archive stays untouched. The active `.ai/skills/bug-triage` skill is a separate read-only defect triage and is not this classifier. They do not contribute severity, sprint assignment, incident command, or file paths under `production/`. Do not sort this file by severity. Group it by change type. Keep source order inside a type.
 
 ## Execution Steps
 

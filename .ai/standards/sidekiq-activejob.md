@@ -43,4 +43,5 @@
 ## References
 
 - Agents: `.ai/agents/backend-rails-developer.yaml`, `.ai/agents/rails-architect.yaml`
+- Skills: `performance-audit` (queue latency, throughput, contention). A functional job failure starts at `bug-triage`.
 - Related: `.ai/standards/development.md`, `.ai/standards/security.md`

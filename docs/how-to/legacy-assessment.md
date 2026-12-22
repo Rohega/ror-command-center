@@ -169,7 +169,7 @@ Each finding gets one `change_type`:
 
 `optimization` and `update` stay in different sections. A version bump is not an optimization. A slow query fixed on the current version is not an update.
 
-This step is not incident triage (`production-incident` phase `triage`) and not the archived `bug-triage` skill. Those lend the shape of the table (one row, a closed label, a duplicate flag). They do not lend severity or sprints. `tech-debt-analysis` still categorizes the debt register. Cite that register as evidence. Do not copy its category names into `change_type`.
+This step is not incident triage (`production-incident` phase `triage`) and not day-to-day defect triage (`.ai/skills/bug-triage/SKILL.md`). The file under `archive/game-studio-original/` stays untouched. Those lend the shape of the table (one row, a closed label, a duplicate flag). They do not lend severity or sprints. `tech-debt-analysis` still categorizes the debt register. Cite that register as evidence. Do not copy its category names into `change_type`.
 
 ### 4. Modernization plan
 
@@ -319,7 +319,7 @@ Escribe `docs/architecture/runtime-check-<app>.md` dentro de la copia, con la ve
 
 La habilidad `classify-legacy-findings` escribe `docs/architecture/change-classification-<app>.md` dentro de la copia. Cada hallazgo tiene un solo tipo: `update`, `optimization`, `security`, `bugfix` o `debt`. Optimización y actualización van en secciones distintas. Una subida de versión no es una optimización. Una consulta lenta que se resuelve en la versión actual no es una actualización.
 
-No es el triage de `production-incident` ni el `bug-triage` archivado. Esos aportan la forma de la tabla. `tech-debt-analysis` sigue categorizando el registro de deuda. Cítalo como evidencia. No copies sus categorías como `change_type`.
+No es el triage de `production-incident` ni el triage de defectos cotidianos (`.ai/skills/bug-triage/SKILL.md`). El archivo bajo `archive/game-studio-original/` no se toca. Esos aportan la forma de la tabla. `tech-debt-analysis` sigue categorizando el registro de deuda. Cítalo como evidencia. No copies sus categorías como `change_type`.
 
 ### 4. Plan de modernización
 

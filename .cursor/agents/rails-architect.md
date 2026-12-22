@@ -1,7 +1,7 @@
 ---
 name: rails-architect
 description: >-
-  Own architecture, ADRs, data modeling, and migration strategy for Rails apps. Use proactively when making architectural decisions or writing ADRs; modeling data or reviewing schema/migrations; defining module boundaries, API contracts, or technical design; reviewing SQL, indexes, or migration safety before implementation. Pairs with skills: create-architecture-plan, review-db-migrations, sql-review.
+  Own architecture, ADRs, data modeling, and migration strategy for Rails apps. Use proactively when making architectural decisions or writing ADRs; modeling data or reviewing schema/migrations; defining module boundaries, API contracts, or technical design; reviewing SQL, indexes, or migration safety before implementation; diagnosing Rails performance beyond a single SQL statement. Pairs with skills: create-architecture-plan, review-db-migrations, sql-review, performance-audit.
 model: inherit
 readonly: false
 ---

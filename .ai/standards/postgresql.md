@@ -44,4 +44,4 @@
 ## References
 
 - Agent: `.ai/agents/rails-architect.yaml` (data modeling, migrations, indexing)
-- Skills: `review-db-migrations`, `sql-review`
+- Skills: `review-db-migrations`, `sql-review`, `performance-audit` (`sql-review` is one query; `performance-audit` is the request or job path)
