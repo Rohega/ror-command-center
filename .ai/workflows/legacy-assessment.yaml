@@ -1,0 +1,147 @@
+name: legacy-assessment
+description: Read-only chain of a legacy review, a Docker runtime check on a copy, change-type classification, a draft modernization plan, and a tool-neutral execution plan. Does not change application behavior and does not create tracker issues.
+# agent values are specialist ids (= .ai/agents/<id>.yaml = Cursor subagent name).
+# This file orchestrates .ai/workflows/legacy-onboarding.yaml and
+# .ai/workflows/legacy-execution-plan.yaml. It does not rewrite their phases.
+# The CLI cannot call another workflow or run a script. Phases with no skill
+# are performed by the person or the AI. Guide: docs/how-to/legacy-assessment.md.
+
+phases:
+  - id: scope-access
+    label: Scope and Access
+    gate: Scope and access confirmed with the user
+    notes: >-
+      Stop before reading the application. Ask the person to confirm the app,
+      whether the scope is the whole app or one module, and the path of the copy
+      used for Docker. The person makes that copy, unless this confirmation
+      explicitly authorizes the AI to make it. Confirm that reading the code and
+      running Docker on that copy are allowed, that production data and real
+      secrets are not used unless the person explicitly allows them, and that
+      this workflow does not change application behavior. Do not continue until
+      the person confirms. The CLI asks this gate after the empty phase. Answering
+      y is the confirmation. Answering n stops the run before anything is read.
+
+  - id: review
+    label: Review
+    output: docs/modules/_system-map.md
+    depends_on: [scope-access]
+    gate: Legacy-onboarding review phases are done and application behavior is unchanged
+    notes: >-
+      Do not edit .ai/workflows/legacy-onboarding.yaml. Run only its phases
+      discovery, inventory, risk-assessment, and reverse-documentation, on the
+      confirmed copy or the authorized tree. The CLI cannot call another workflow.
+      From a directory that contains .ai/, the person or the AI runs
+      rorcc workflow legacy-onboarding --only discovery,inventory,risk-assessment,reverse-documentation.
+      With --only, phases outside that list are treated as already done.
+      risk-assessment in that workflow also runs tech-debt-analysis and ponytail-audit.
+      This phase does not repeat those skills, so the list cannot drift.
+      Stay read-only on application code. Outputs stay where that workflow writes
+      them, inside the assessed tree. docs/modules/_system-map.md, docs/modules/*.md,
+      docs/tech-debt/register.md, and docs/architecture/adr-*.md.
+      The discovery gate repeats this workflow's scope confirmation. Answer y
+      there only because step scope-access was already confirmed.
+      This phase has no skill, so the CLI would pass it without reading the app.
+      Under --auto the gate below is the stop. Answer y only after those four
+      phases have finished. Answer n if they have not.
+
+  - id: runtime-check
+    label: Runtime Check
+    output: docs/architecture/runtime-check-*.md
+    depends_on: [review]
+    gate: Runtime report is written on the copy, including a recorded failure or unavailable boot
+    notes: >-
+      Docker runs only on the confirmed copy. Follow docs/runbooks/legacy-app-docker.md.
+      The CLI cannot run a script. The person or the AI runs
+      lib/rorcc/docker-legacy/legacy-up.sh with setup, then server, then test,
+      then stop. If setup, server, or test fails, run logs before stop.
+      Do not run destroy. Do not edit application code so that boot or tests pass.
+      Do not pass --ruby unless detection fails and the person then chooses 2.4, 2.5, or 2.7.
+      Ruby 2.6 keeps the 2.7 image. Record the warning
+      "AVISO: la app pide Ruby 2.6; se usa la imagen 2.7 (no hay plantilla 2.6)."
+      If the script stops because that Ruby has no template, record
+      "arranque no disponible para esta versión de Ruby" and continue.
+      Do not force another image. Do not add images.
+      Write docs/architecture/runtime-check-<app>.md inside the copy.
+      Include the detected Ruby version, the image used, the 2.6 warning when printed,
+      the database, the setup result, migrations, the server response, the example
+      count, failures caused only by missing Firefox, other failures, and the relevant logs.
+      Firefox is not in the image. Those feature-spec failures are an environment
+      limit, not application defects. Other failures are findings for classification.
+      Answer y only after that file exists. Answer n if it does not.
+
+  - id: classification
+    label: Classification
+    agent: rails-architect
+    skill: classify-legacy-findings
+    output: docs/architecture/change-classification-*.md
+    depends_on: [runtime-check]
+    notes: >-
+      Sort each finding into one change type. update, optimization, security,
+      bugfix, or debt. Optimization is not an update. A version, gem, Ruby, Rails,
+      compatibility, or support change is update. Performance, slow queries,
+      duplication, heavy processes, and missing tests, without a version change,
+      are optimization. This is not the triage phase of production-incident and
+      not the archived bug-triage skill. tech-debt-analysis remains evidence in
+      the debt register. It is not this classifier. Do not change application code
+      and do not create tracker issues. Follow .ai/skills/classify-legacy-findings/SKILL.md
+      and .ai/templates/legacy-change-classification.md.
+
+  - id: modernization-plan
+    label: Modernization Plan
+    agent: rails-architect
+    skill: create-architecture-plan
+    output: docs/architecture/modernization-plan-*.md
+    depends_on: [classification]
+    notes: >-
+      Run the modernization-plan phase of legacy-onboarding. Do not edit that
+      workflow. Use .ai/templates/modernization-plan.md. The CLI runs
+      create-architecture-plan and does not load that template by itself.
+      Point the session at the template. Leave Status as Draft.
+      Copy Findings by change type from the classification file into separate
+      sections. Do not place optimization findings in the Rails upgrade path.
+      Use the runtime report as evidence. Do not change application behavior
+      and do not create tracker issues. Approval is the next phase, not this one.
+
+  - id: plan-approval
+    label: Plan Approval
+    depends_on: [modernization-plan]
+    gate: Plan approved before any behavior change
+    notes: >-
+      Stop. The person reviews docs/architecture/modernization-plan-<app>.md
+      and sets Status to Approved, changes requested, or rejected.
+      Approving the plan does not change the application and does not create
+      tracker issues. It only allows a later execution plan to leave draft.
+      The CLI asks this gate after the empty phase and stops the run on n.
+      n means the review is not finished. y means the decision is already written
+      on the Status line. y is also the answer when the decision is to keep Draft
+      or to reject, because the next phase must still write a draft execution plan.
+      Do not answer y before the person has seen the plan.
+      Behavior still does not change when Status is not Approved.
+
+  - id: execution-plan
+    label: Execution Plan
+    agent: product-owner
+    skill: create-execution-plan
+    output: docs/plans/execution-plan-*.md
+    depends_on: [plan-approval]
+    gate: A human accepts the execution plan. A draft source plan stays a draft.
+    notes: >-
+      Run legacy-execution-plan. Do not edit that workflow. The CLI cannot call
+      it. This phase runs create-execution-plan. Read .ai/templates/execution-plan.md.
+      When the classification exists, set change_type on each epic and story and
+      do not mix update with optimization in one epic. Omit change_type when the
+      source has no change-type section, so schema_version 1 stays valid without it.
+      If the modernization plan Status is not Approved, the execution plan is a
+      draft and must contain this sentence.
+      This execution plan is a draft derived from an unapproved modernization plan. It is not an approved backlog.
+      Do not create issues in a tracker. Accepting this plan does not change application behavior.
+
+design_principles:
+  - Read-only on application behavior. No refactor, no Rails or gem upgrade, no code change to force boot.
+  - Two product confirmations are human. Scope and access before any read. Plan approval before any later behavior change.
+  - Review and runtime-check gates exist because the CLI cannot run the inner workflow or legacy-up.sh. They confirm the manual step happened.
+  - Optimization and update stay separate in the classification, the modernization plan, and the execution plan.
+  - A draft modernization plan can still produce an execution plan, and that execution plan stays a draft.
+  - No tracker issues. Jira, Pivotal Tracker, Asana, and every other tracker stay outside this workflow.
+  - Follow .ai/standards/legacy-rails.md and .ai/standards/collaboration.md.
+  - legacy-onboarding and legacy-execution-plan stay usable on their own. This workflow refers to them.

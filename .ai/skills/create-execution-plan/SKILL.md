@@ -42,13 +42,14 @@ Read one modernization plan and write one execution plan a person can later copy
 8. Estimates use only 1, 2, 3, 5, or 8. A larger slice is split, not estimated as 13. Record the basis from the scope of the step. Do not invert a priority score into an effort number. Points are a relative planning size, not a commitment and not a vendor story point.
 9. `depends_on` is only a blocker the source plan states or that its sequence requires: characterization before a behavior change, and one Rails bump before the next. A suggested sequence that is not a blocker belongs in `execution_order` only.
 10. Call a suggested timebox an iteration. Say once that a team may schedule an iteration as a sprint. Do not create sprints in a tool.
+11. When the source has Findings by change type, set `change_type` on every epic and every story to `update`, `optimization`, `security`, `bugfix`, or `debt`. The story value matches its epic. `optimization` is not `update`. When the source has no such section, omit `change_type`. Do not write null. `schema_version` stays `1` either way. A plan written before change types existed stays valid without the keys.
 
 ## Execution Steps
 
 1. **Load** — Read the modernization plan path the user gave and `.ai/templates/execution-plan.md`. If no path was given, ask for it.
 2. **Status** — Apply the status rule before writing stories.
-3. **Extract** — Goals, non-goals, inventory rows, strangler steps, characterization items, upgrade rows, milestones, rollback, and open questions.
-4. **Epics** — One epic per strangler step or milestone group. Keep characterization as its own first epic. Ids `EPIC-01` upward.
+3. **Extract** — Goals, non-goals, inventory rows, findings by change type, strangler steps, characterization items, upgrade rows, milestones, rollback, and open questions.
+4. **Epics** — One epic per strangler step or milestone group. Keep characterization as its own first epic. Ids `EPIC-01` upward. When the source has Findings by change type, split a step that mixes types so each epic has one `change_type`. Do not put `optimization` and `update` in the same epic.
 5. **Stories** — INVEST slices that fit one reviewable pull request, or a named split plan. Ids `US-001` upward. Acceptance criteria use Given/When/Then. Trace every story to a source section.
 6. **Inferred work** — If a risk is in the inventory but the strangler table does not sequence it, set `inferred: true` and say that in the story. Do not hide the inference.
 7. **Estimate** — Choose 1, 2, 3, 5, or 8 from the scope. Cite the basis in `estimate_basis`.
@@ -67,6 +68,8 @@ Read one modernization plan and write one execution plan a person can later copy
 - [ ] `execution_order` lists each story once, and every `depends_on` id is earlier in that list
 - [ ] Non-goals have no stories
 - [ ] No tracker issue was created
+- [ ] `change_type` is present on every epic and story only when the source has Findings by change type, and no epic mixes `optimization` with `update`
+- [ ] `schema_version` is still `1`
 
 ## Agent
 
@@ -77,5 +80,7 @@ Read one modernization plan and write one execution plan a person can later copy
 `.ai/workflows/legacy-execution-plan.yaml` → phase `execution-plan`
 
 Optional follow-on after `.ai/workflows/legacy-onboarding.yaml`. It is not one of that workflow's phases.
+
+`.ai/workflows/legacy-assessment.yaml` also runs this skill, after a human has reviewed the modernization plan. A plan that is still Draft stays a draft here.
 
 How to run it and how to copy the result into a tracker: `docs/how-to/legacy-execution-plan.md`.

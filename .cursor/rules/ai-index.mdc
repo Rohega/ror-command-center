@@ -58,7 +58,7 @@ Fallback: adoptar el rol leyendo `.ai/agents/<id>.yaml` con `@`-mención.
 
 ## Workflows — sigue el proceso completo (`.ai/workflows/*.yaml`)
 
-`new-feature` · `legacy-onboarding` · `legacy-execution-plan` · `production-incident` · `aws-deployment`
+`new-feature` · `legacy-onboarding` · `legacy-execution-plan` · `legacy-assessment` · `production-incident` · `aws-deployment`
 
 ## Skills — invoca la capacidad (`.ai/skills/<name>/SKILL.md`)
 
@@ -67,7 +67,7 @@ Fallback: adoptar el rol leyendo `.ai/agents/<id>.yaml` con `@`-mención.
 `review-db-migrations` · `sql-review` · `qa-plan` · `document-module` ·
 `document-user-guide` · `record-user-demo` · `security-audit` · `ponytail-review` · `ponytail-audit` · `ponytail-debt` ·
 `release-checklist` · `capistrano-review` · `nginx-puma-review` ·
-`aws-deploy-plan` · `reverse-document-legacy` · `tech-debt-analysis` ·
+`aws-deploy-plan` · `reverse-document-legacy` · `tech-debt-analysis` · `classify-legacy-findings` ·
 `ocr-pipeline` · `whatsapp-integration`
 
 ## Templates al generar artefactos (`.ai/templates/*.md`)
@@ -75,7 +75,7 @@ Fallback: adoptar el rol leyendo `.ai/agents/<id>.yaml` con `@`-mención.
 `feature-specification` · `architecture-decision-record` ·
 `technical-design-document` · `ux-specification` · `qa-test-plan` ·
 `deployment-plan` · `release-checklist` · `incident-postmortem` ·
-`legacy-module-audit` · `modernization-plan` · `execution-plan` · `retrospective-adr` ·
+`legacy-module-audit` · `modernization-plan` · `execution-plan` · `legacy-change-classification` · `retrospective-adr` ·
 `user-guide`
 
 ## Definition of Done (proporcional)

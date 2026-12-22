@@ -102,7 +102,7 @@ rorcc workflow new-feature --auto          # gates still ask for y
 rorcc workflow new-feature --only development,testing
 ```
 
-Names: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`.
+Names: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `legacy-assessment`, `production-incident`.
 Flags: [run-workflows.md](run-workflows.md).
 
 **Fallback (Ask mode / no subagent):**
@@ -238,7 +238,7 @@ rorcc workflow new-feature --auto          # los gates siguen pidiendo y
 rorcc workflow new-feature --only development,testing
 ```
 
-Nombres: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`.
+Nombres: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `legacy-assessment`, `production-incident`.
 Flags: [run-workflows.md](run-workflows.md).
 
 **Fallback (modo Ask / sin subagent):**

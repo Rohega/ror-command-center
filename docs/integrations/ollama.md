@@ -142,7 +142,10 @@ rorcc workflow new-feature --plan --full   # do not omit path-based reviews
 
 After a phase that has a **gate**, you confirm it before moving on — including
 with `--auto`. Available names: `new-feature`, `legacy-onboarding`,
-`legacy-execution-plan`, `aws-deployment`, `production-incident`.
+`legacy-execution-plan`, `legacy-assessment`, `aws-deployment`, `production-incident`.
+`legacy-assessment` still needs a person or an AI for Docker and for calling
+the other legacy workflows. The CLI cannot run those steps. See
+[docs/how-to/legacy-assessment.md](../how-to/legacy-assessment.md).
 
 If a review skill has no matching files (no `config/deploy.rb`, no `app/models`),
 `--plan` marks it `omitted` so you do not pay for it. `--full` runs everything.

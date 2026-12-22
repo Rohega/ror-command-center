@@ -20,6 +20,19 @@ This directory is the **single source of truth** for all Ruby on Rails AI engine
 3. Load collaboration rules: [standards/collaboration.md](standards/collaboration.md)
 4. Invoke the first skill: [skills/create-feature-spec/SKILL.md](skills/create-feature-spec/SKILL.md)
 
+## Workflows
+
+| Name | File | When |
+|------|------|------|
+| `new-feature` | [workflows/new-feature.yaml](workflows/new-feature.yaml) | Idea through deploy |
+| `aws-deployment` | [workflows/aws-deployment.yaml](workflows/aws-deployment.yaml) | AWS release |
+| `legacy-onboarding` | [workflows/legacy-onboarding.yaml](workflows/legacy-onboarding.yaml) | Document a legacy app before changing behavior |
+| `legacy-execution-plan` | [workflows/legacy-execution-plan.yaml](workflows/legacy-execution-plan.yaml) | Modernization plan → tool-neutral execution plan |
+| `legacy-assessment` | [workflows/legacy-assessment.yaml](workflows/legacy-assessment.yaml) | Chain the legacy review, a Docker check on a copy, change-type classification, and both plans. Read-only. |
+| `production-incident` | [workflows/production-incident.yaml](workflows/production-incident.yaml) | Production incident |
+
+Human steps for `legacy-assessment`: [docs/how-to/legacy-assessment.md](../docs/how-to/legacy-assessment.md). Index of every workflow: [docs/how-to/run-workflows.md](../docs/how-to/run-workflows.md).
+
 ## Definition of Done (proportional)
 
 Canonical: [standards/orchestration.md](standards/orchestration.md).

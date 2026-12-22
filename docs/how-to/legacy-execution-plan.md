@@ -41,6 +41,14 @@ Story text uses the same shape as `create-user-stories` (role, want, benefit, ac
 
 Estimates are relative points: 1, 2, 3, 5, or 8. They are not hours, not a commitment, and not a vendor's story points. An iteration is a suggested grouping. A team may schedule it as a sprint. The plan does not create the sprint.
 
+## Change type
+
+When the modernization plan has a Findings by change type section, every epic and every story copies `change_type`: `update`, `optimization`, `security`, `bugfix`, or `debt`. One epic has one type. `optimization` and `update` do not share an epic.
+
+When that section is absent, omit `change_type`. `schema_version` stays `1` either way. An execution plan written before this field existed is still valid.
+
+In a tracker, put the token in a label or a custom field. Do not rename `optimization` to `update` while copying.
+
 ## Draft source
 
 The skill reads the first `Status:` line of the modernization plan.
@@ -79,6 +87,7 @@ Do this yourself, in whichever tracker you use. The kit does not connect to one.
 | Acceptance criteria | Description | Description | Description | Body |
 | Open question | Task or checklist item on the epic | Chore | Task | Open item that blocks the listed stories |
 | `status: draft` | Label `draft`, off the active sprint | Label `draft`, icebox | Tag `draft`, no due date | Holding area, not a committed board |
+| `change_type` | Label or custom field | Label | Tag or custom field | Label. Leave it off when the plan has no change type. |
 
 Stories marked `inferred: true` came from a risk the strangler table did not sequence. Confirm them when the modernization plan is approved. Drop them if the approved plan says to leave that behavior as it is.
 
@@ -122,6 +131,14 @@ Las historias usan la forma de `create-user-stories` (rol, quiero, para, criteri
 
 Los puntos son 1, 2, 3, 5 u 8. No son horas ni un compromiso. Una iteración es un agrupamiento sugerido. El equipo puede agendarla como sprint. El plan no crea el sprint.
 
+## Tipo de cambio
+
+Si el plan de modernización tiene Findings by change type, cada épica y cada historia copian `change_type`: `update`, `optimization`, `security`, `bugfix` o `debt`. Una épica tiene un solo tipo. `optimization` y `update` no comparten épica.
+
+Si esa sección no existe, se omite `change_type`. `schema_version` sigue en `1`. Un plan de ejecución anterior a este campo sigue siendo válido.
+
+En el tracker, el token va en una etiqueta o en un campo propio. No renombres `optimization` a `update` al copiar.
+
 ## Si el plan de origen sigue en borrador
 
 El origen está aprobado solo si la primera línea `Status:` contiene `Approved` y no contiene `Draft`, `pending` ni `Review`. Si no, el plan de ejecución queda en `draft`, con `approval: not_approved`, y debe incluir esta frase:
@@ -154,5 +171,6 @@ Hazlo a mano, en el tracker que uses.
 | Criterios de aceptación | Descripción | Descripción | Descripción | Cuerpo |
 | Pregunta abierta | Tarea o checklist en la épica | Chore | Tarea | Ítem abierto que bloquea las historias listadas |
 | `status: draft` | Etiqueta `draft`, fuera del sprint activo | Etiqueta `draft`, icebox | Etiqueta `draft`, sin fecha | Área de espera, no un tablero comprometido |
+| `change_type` | Etiqueta o campo propio | Etiqueta | Etiqueta o campo propio | Etiqueta. Omítela si el plan no trae tipo de cambio. |
 
 Las historias con `inferred: true` salen de un riesgo que la tabla strangler no ordenó. Confírmalas cuando el plan de modernización se apruebe. Quítalas si el plan aprobado dice dejar ese comportamiento como está.
