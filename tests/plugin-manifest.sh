@@ -435,6 +435,108 @@ for forbidden in ('".cursor-plugin"', '".claude-plugin"', '".codex-plugin"', '"p
     if forbidden in install:
         fail(f"install.sh must not copy {forbidden} into target apps")
 
+GROK_ORCH = "plugin/grokbot/skills/rorcc-orchestrator/SKILL.md"
+GROK_START = "plugin/grokbot/skills/getting-started/SKILL.md"
+GROK_PROFILE = "plugin/grokbot/bot-profile.md"
+GROK_DOC = "docs/integrations/grokbot.md"
+SUPERPOWERS_SKILLS = (
+    "brainstorming",
+    "writing-plans",
+    "systematic-debugging",
+    "test-driven-development",
+    "requesting-code-review",
+    "verification-before-completion",
+)
+RAILS_WORKFLOWS = (
+    "new-feature",
+    "aws-deployment",
+    "legacy-onboarding",
+    "legacy-execution-plan",
+    "legacy-assessment",
+    "production-incident",
+)
+
+
+def read_required(rel):
+    path = root / rel
+    if not path.is_file():
+        fail(f"missing {rel}")
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def require_frontmatter_name(text, rel, expected):
+    matter = frontmatter(text, rel)
+    match = re.search(r"(?m)^name:\s*['\"]?([A-Za-z0-9-]+)['\"]?\s*$", matter)
+    if not match or match.group(1) != expected:
+        fail(f"{rel} frontmatter name must be {expected}")
+    if not re.search(r"(?m)^description:\s*(\S|>|\|)", matter):
+        fail(f"{rel} is missing a description")
+    return matter
+
+
+def require_superpowers_precedence(text, rel):
+    lowered = text.lower()
+    if "superpowers" not in lowered:
+        fail(f"{rel} must state the superpowers precedence rule")
+        return
+    if "precedence" not in lowered and "takes precedence" not in lowered:
+        fail(f"{rel} must say rorcc takes precedence over superpowers")
+    if "rails" not in lowered:
+        fail(f"{rel} superpowers precedence must be scoped to Rails projects")
+
+
+orch = read_required(GROK_ORCH)
+start = read_required(GROK_START)
+profile = read_required(GROK_PROFILE)
+guide = read_required(GROK_DOC)
+
+if orch:
+    matter = require_frontmatter_name(orch, GROK_ORCH, "rorcc-orchestrator")
+    desc = matter.lower()
+    if "ruby on rails" not in desc and "rails" not in desc:
+        fail(f"{GROK_ORCH} description must be scoped to Ruby on Rails projects")
+    if "non-rails" not in desc and "not a rails" not in orch.lower():
+        fail(f"{GROK_ORCH} description must say it does not apply to non-Rails repos")
+    require_superpowers_precedence(orch, GROK_ORCH)
+    for skill_name in SUPERPOWERS_SKILLS:
+        if skill_name not in orch:
+            fail(f"{GROK_ORCH} must name superpowers skill {skill_name}")
+    skills_root = root / ".ai/skills"
+    for skill_dir in sorted(p for p in skills_root.iterdir() if p.is_dir()):
+        if skill_dir.name not in orch:
+            fail(f"{GROK_ORCH} must reference canonical skill {skill_dir.name}")
+    for workflow_name in RAILS_WORKFLOWS:
+        if workflow_name not in orch:
+            fail(f"{GROK_ORCH} must reference Rails workflow {workflow_name}")
+        if not (root / f".ai/workflows/{workflow_name}.yaml").is_file():
+            fail(f"missing .ai/workflows/{workflow_name}.yaml")
+    if "Rohega/ror-command-center" not in orch:
+        fail(f"{GROK_ORCH} must name the canonical repo Rohega/ror-command-center")
+    if ".ai/" not in orch:
+        fail(f"{GROK_ORCH} must describe .ai/ resolution")
+
+if start:
+    require_frontmatter_name(start, GROK_START, "getting-started")
+    lowered = start.lower()
+    if "one at a time" not in lowered:
+        fail(f"{GROK_START} must ask setup questions one at a time")
+    if "memory" not in lowered and "memories" not in lowered:
+        fail(f"{GROK_START} must save answers to memory")
+
+if profile:
+    if "RoR Command Center" not in profile:
+        fail(f"{GROK_PROFILE} must use storefront name RoR Command Center")
+    require_superpowers_precedence(profile, GROK_PROFILE)
+    if "placeholder" not in profile.lower():
+        fail(f"{GROK_PROFILE} must include a placeholder for the public template link")
+
+if guide:
+    require_superpowers_precedence(guide, GROK_DOC)
+    for needle in ("Path A", "Path B", "rorcc-orchestrator", "getting-started", "plugin/grokbot"):
+        if needle not in guide:
+            fail(f"{GROK_DOC} must document {needle}")
+
 if errors:
     for message in errors:
         print(f"FAIL {message}")
