@@ -38,6 +38,7 @@ know what “done” means at each gate.
 | Build a product capability from idea through deploy | `new-feature` | `.ai/workflows/new-feature.yaml` |
 | Plan/execute an AWS release (security + rollback) | `aws-deployment` | `.ai/workflows/aws-deployment.yaml` |
 | Inherit a Rails app — document before changing behavior | `legacy-onboarding` | `.ai/workflows/legacy-onboarding.yaml` |
+| Turn that modernization plan into epics, stories, and an iteration order | `legacy-execution-plan` | `.ai/workflows/legacy-execution-plan.yaml` |
 | Production breakage — triage → fix → release → postmortem | `production-incident` | `.ai/workflows/production-incident.yaml` |
 
 A one-line fix does **not** need a workflow. Use one skill + one agent
@@ -236,6 +237,7 @@ Phase **ids** (copy these into `--only` / `--skip`, never the labels):
 | `new-feature` | `idea`, `specification`, `architecture`, `implementation-plan`, `development`, `testing`, `documentation`, `deployment` |
 | `aws-deployment` | `planning`, `infrastructure-review`, `security-review`, `deployment`, `validation`, `rollback-strategy` |
 | `legacy-onboarding` | `discovery`, `inventory`, `risk-assessment`, `reverse-documentation`, `modernization-plan` |
+| `legacy-execution-plan` | `execution-plan` |
 | `production-incident` | `incident`, `triage`, `root-cause-analysis`, `fix`, `validation`, `release`, `postmortem` |
 
 `--plan` counts **in this kit’s tree** (no `app/models`, no Capistrano/nginx files):
@@ -245,6 +247,7 @@ Phase **ids** (copy these into `--only` / `--skip`, never the labels):
 | `new-feature` | 14 | 12 | `review-rails-models`, `capistrano-review` |
 | `aws-deployment` | 7 | 5 | `capistrano-review`, `nginx-puma-review` |
 | `legacy-onboarding` | 7 | 7 | — |
+| `legacy-execution-plan` | 1 | 1 | — |
 | `production-incident` | 12 | 11 | `capistrano-review` |
 
 ---
@@ -321,6 +324,25 @@ discovery, inventory, risk, and reverse-documentation).
 **Verification:** System map + module audits + tech-debt register + retrospective
 ADRs + approved modernization plan — no behavior change before that gate.
 
+Execution planning is a separate, optional workflow. It does not add a phase
+here. After the modernization plan exists, see
+[legacy-execution-plan.md](legacy-execution-plan.md).
+
+---
+
+## legacy-execution-plan
+
+**Phase:** Execution Plan (`execution-plan`)
+
+Preview first: `rorcc workflow legacy-execution-plan --plan` (this kit: **1 / 1**).
+
+Skill: `create-execution-plan`. Output: `docs/plans/execution-plan-*.md`.
+Gate: a human accepts the execution plan. A draft modernization plan stays a
+draft. The workflow does not create tracker issues.
+
+How to run it and how to copy epics, stories, estimates, and dependencies into
+a tracker: [legacy-execution-plan.md](legacy-execution-plan.md).
+
 ---
 
 ## production-incident
@@ -352,14 +374,14 @@ run, postmortem under `docs/incidents/postmortem-*.md`.
 | Symptom | Fix |
 |---------|-----|
 | `no .ai/ framework found` | `cd` into the cloned repo or the installed project |
-| `workflow not found` | Names are `new-feature`, `aws-deployment`, `legacy-onboarding`, `production-incident` |
+| `workflow not found` | Names include `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`, and `next-feature` |
 | `workflow invalid` | Preflight failed (unknown skill/agent, bad `depends_on`). Read the `error:` lines; fix the YAML **before** running a model |
 | Phase `blocked` | A dependency was `skipped` / `failed` / `blocked`. Re-run the dependency, or use `--only` if you already did that work outside the runner |
 | Skill `omitted: … no matching paths` | Expected when those files do not exist. Need it anyway? `--full` |
 | `--auto` still asks a question | That is a **gate**. Type `y` only if the gate text is actually satisfied |
 | Agent skips gates (Cursor) | Remind: “stop after each phase; wait for approval” |
 | Two specialists disagree on the API | Do not run backend + frontend in parallel until the ADR exists |
-| Unsure which workflow | New work → `new-feature`; inherited app → `legacy-onboarding`; outage → `production-incident`; release only → `aws-deployment` |
+| Unsure which workflow | New work → `new-feature`; inherited app → `legacy-onboarding`; modernization plan → backlog → `legacy-execution-plan`; outage → `production-incident`; release only → `aws-deployment` |
 
 ---
 
@@ -395,6 +417,7 @@ rorcc workflow new-feature --only development,testing
 | `new-feature` | Feature nueva de idea a deploy |
 | `aws-deployment` | Release AWS con seguridad y rollback |
 | `legacy-onboarding` | App Rails heredada — documentar antes de cambiar conducta |
+| `legacy-execution-plan` | Plan de modernización → épicas, historias e iteraciones, sin tracker |
 | `production-incident` | Incidente en producción |
 
 - Si hay `skills:`, el CLI **no** abre chats extra de `agents:` (evita pagar dos veces).
@@ -418,6 +441,7 @@ rorcc workflow new-feature --only development,testing
 | `new-feature` | 14 | 12 | `review-rails-models`, `capistrano-review` |
 | `aws-deployment` | 7 | 5 | `capistrano-review`, `nginx-puma-review` |
 | `legacy-onboarding` | 7 | 7 | — |
+| `legacy-execution-plan` | 1 | 1 | — |
 | `production-incident` | 12 | 11 | `capistrano-review` |
 
 | Síntoma | Qué hacer |

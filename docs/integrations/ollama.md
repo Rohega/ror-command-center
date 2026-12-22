@@ -142,7 +142,7 @@ rorcc workflow new-feature --plan --full   # do not omit path-based reviews
 
 After a phase that has a **gate**, you confirm it before moving on — including
 with `--auto`. Available names: `new-feature`, `legacy-onboarding`,
-`aws-deployment`, `production-incident`.
+`legacy-execution-plan`, `aws-deployment`, `production-incident`.
 
 If a review skill has no matching files (no `config/deploy.rb`, no `app/models`),
 `--plan` marks it `omitted` so you do not pay for it. `--full` runs everything.

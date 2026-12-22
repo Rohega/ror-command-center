@@ -38,7 +38,7 @@ Every agent embeds the **collaboration protocol** (Question → Options → Deci
 
 | Agent | Use it when you need to… | Pairs with skills |
 |-------|--------------------------|-------------------|
-| **product-owner** | Define scope, write a feature spec, break work into user stories with acceptance criteria | `create-feature-spec`, `create-user-stories` |
+| **product-owner** | Define scope, write a feature spec, break work into user stories with acceptance criteria, or turn a modernization plan into a tool-neutral execution plan | `create-feature-spec`, `create-user-stories`, `create-execution-plan` |
 | **rails-architect** | Make architectural decisions, model data, write ADRs, review migrations & SQL | `create-architecture-plan`, `review-db-migrations`, `sql-review` |
 | **backend-rails-developer** | Implement models, controllers, services, jobs, API endpoints (+ their RSpec) | `create-api-endpoints`, `review-rails-models`, `ocr-pipeline`, `whatsapp-integration` |
 | **frontend-react-inertia-developer** | Build UI with Hotwire / React + Inertia, own UX states and accessibility | `create-ux-spec` |
@@ -102,7 +102,7 @@ rorcc workflow new-feature --auto          # gates still ask for y
 rorcc workflow new-feature --only development,testing
 ```
 
-Names: `new-feature`, `aws-deployment`, `legacy-onboarding`, `production-incident`.
+Names: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`.
 Flags: [run-workflows.md](run-workflows.md).
 
 **Fallback (Ask mode / no subagent):**
@@ -175,7 +175,7 @@ Done** (tests, revisión, QA, docs). Preguntarán antes de escribir archivos.
 
 | Agente | Úsalo cuando necesites… | Skills que combina |
 |--------|--------------------------|--------------------|
-| **product-owner** | Definir alcance, redactar un feature spec, dividir el trabajo en historias con criterios de aceptación | `create-feature-spec`, `create-user-stories` |
+| **product-owner** | Definir alcance, redactar un feature spec, dividir el trabajo en historias con criterios de aceptación, o convertir un plan de modernización en un plan de ejecución neutro | `create-feature-spec`, `create-user-stories`, `create-execution-plan` |
 | **rails-architect** | Tomar decisiones de arquitectura, modelar datos, escribir ADRs, revisar migraciones y SQL | `create-architecture-plan`, `review-db-migrations`, `sql-review` |
 | **backend-rails-developer** | Implementar modelos, controladores, servicios, jobs, endpoints de API (+ sus RSpec) | `create-api-endpoints`, `review-rails-models`, `ocr-pipeline`, `whatsapp-integration` |
 | **frontend-react-inertia-developer** | Construir UI con Hotwire / React + Inertia, dueño de los estados de UX y la accesibilidad | `create-ux-spec` |
@@ -238,7 +238,7 @@ rorcc workflow new-feature --auto          # los gates siguen pidiendo y
 rorcc workflow new-feature --only development,testing
 ```
 
-Nombres: `new-feature`, `aws-deployment`, `legacy-onboarding`, `production-incident`.
+Nombres: `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`.
 Flags: [run-workflows.md](run-workflows.md).
 
 **Fallback (modo Ask / sin subagent):**

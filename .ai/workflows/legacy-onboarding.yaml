@@ -52,3 +52,4 @@ design_principles:
   - Upgrade Rails one minor at a time, never skipping majors.
   - Keep behavior changes and refactors in separate PRs.
   - Follow .ai/standards/legacy-rails.md throughout.
+  - Execution planning is optional and is not one of these phases. After a modernization plan exists, run workflow `legacy-execution-plan` (skill `create-execution-plan`). That plan does not approve behavior changes.

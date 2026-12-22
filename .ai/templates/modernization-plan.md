@@ -67,3 +67,4 @@ Order of incremental replacement (lowest risk / highest value first).
 - Standard: `.ai/standards/legacy-rails.md`
 - Workflow: `.ai/workflows/legacy-onboarding.yaml`
 - Skills: `reverse-document-legacy`, `tech-debt-analysis`
+- Optional next step, after this plan exists: skill `create-execution-plan` and template `.ai/templates/execution-plan.md`. It does not approve this plan.

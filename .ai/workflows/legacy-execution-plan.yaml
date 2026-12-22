@@ -1,0 +1,22 @@
+name: legacy-execution-plan
+description: Optional follow-on to legacy-onboarding. Turn one modernization plan into a tool-neutral execution plan. Does not change application behavior and does not create tracker issues.
+# agent values are specialist ids (= .ai/agents/<id>.yaml = Cursor subagent name).
+
+phases:
+  - id: execution-plan
+    label: Execution Plan
+    agent: product-owner
+    skill: create-execution-plan
+    output: docs/plans/execution-plan-*.md
+    gate: A human accepts the execution plan. A draft source plan stays a draft.
+    notes: >-
+      Read docs/architecture/modernization-plan-*.md and .ai/templates/execution-plan.md.
+      If the source status is not Approved, the execution plan must say it is a draft
+      derived from an unapproved plan. Do not create issues in a tracker.
+
+design_principles:
+  - This workflow is optional. legacy-onboarding does not run it and does not depend on it.
+  - One plan file. Per-story files stay with create-user-stories for new-feature specs.
+  - Tool-neutral Markdown and YAML only. No tracker API and no issue creation.
+  - A draft or pending modernization plan cannot produce an approved execution plan.
+  - Follow .ai/standards/legacy-rails.md and .ai/standards/collaboration.md.
