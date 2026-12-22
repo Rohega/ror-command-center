@@ -17,4 +17,4 @@ Key rules:
 - Never log secrets or PII in job arguments
 
 Agent: `.ai/agents/backend-rails-developer.yaml`  
-Skills: `review-rails-models`
+Skills: `review-rails-models`, `performance-audit`

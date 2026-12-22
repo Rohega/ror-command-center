@@ -39,11 +39,11 @@ Every agent embeds the **collaboration protocol** (Question → Options → Deci
 | Agent | Use it when you need to… | Pairs with skills |
 |-------|--------------------------|-------------------|
 | **product-owner** | Define scope, write a feature spec, break work into user stories with acceptance criteria, or turn a modernization plan into a tool-neutral execution plan | `create-feature-spec`, `create-user-stories`, `create-execution-plan` |
-| **rails-architect** | Make architectural decisions, model data, write ADRs, review migrations & SQL | `create-architecture-plan`, `review-db-migrations`, `sql-review` |
+| **rails-architect** | Make architectural decisions, model data, write ADRs, review migrations & SQL, diagnose end-to-end Rails performance | `create-architecture-plan`, `review-db-migrations`, `sql-review`, `performance-audit` |
 | **backend-rails-developer** | Implement models, controllers, services, jobs, API endpoints (+ their RSpec) | `create-api-endpoints`, `review-rails-models`, `ocr-pipeline`, `whatsapp-integration` |
 | **frontend-react-inertia-developer** | Build UI with Hotwire / React + Inertia, own UX states and accessibility | `create-ux-spec` |
 | **aws-devops-engineer** | Plan/execute AWS deploys, CI/CD, releases, server config | `aws-deploy-plan`, `capistrano-review`, `nginx-puma-review`, `release-checklist` |
-| **qa-engineer** | Write a QA plan, review a PR/diff, flag over-engineering before merge | `qa-plan`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |
+| **qa-engineer** | Write a QA plan, review a PR/diff, flag over-engineering before merge, triage a day-to-day bug before any edit | `qa-plan`, `bug-triage`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |
 | **documentation-writer** | Document a module, write a user guide, **record a video demo**, reverse-document legacy code | `document-module`, `document-user-guide`, `record-user-demo`, `reverse-document-legacy` |
 | **security-reviewer** | Audit auth, secrets, IAM, input handling; produce a remediation report | `security-audit` |
 
@@ -176,11 +176,11 @@ Done** (tests, revisión, QA, docs). Preguntarán antes de escribir archivos.
 | Agente | Úsalo cuando necesites… | Skills que combina |
 |--------|--------------------------|--------------------|
 | **product-owner** | Definir alcance, redactar un feature spec, dividir el trabajo en historias con criterios de aceptación, o convertir un plan de modernización en un plan de ejecución neutro | `create-feature-spec`, `create-user-stories`, `create-execution-plan` |
-| **rails-architect** | Tomar decisiones de arquitectura, modelar datos, escribir ADRs, revisar migraciones y SQL | `create-architecture-plan`, `review-db-migrations`, `sql-review` |
+| **rails-architect** | Tomar decisiones de arquitectura, modelar datos, escribir ADRs, revisar migraciones y SQL, diagnosticar rendimiento Rails de punta a punta | `create-architecture-plan`, `review-db-migrations`, `sql-review`, `performance-audit` |
 | **backend-rails-developer** | Implementar modelos, controladores, servicios, jobs, endpoints de API (+ sus RSpec) | `create-api-endpoints`, `review-rails-models`, `ocr-pipeline`, `whatsapp-integration` |
 | **frontend-react-inertia-developer** | Construir UI con Hotwire / React + Inertia, dueño de los estados de UX y la accesibilidad | `create-ux-spec` |
 | **aws-devops-engineer** | Planear/ejecutar deploys en AWS, CI/CD, releases, config de servidores | `aws-deploy-plan`, `capistrano-review`, `nginx-puma-review`, `release-checklist` |
-| **qa-engineer** | Escribir un plan de QA, revisar un PR/diff, marcar sobre-ingeniería antes de hacer merge | `qa-plan`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |
+| **qa-engineer** | Escribir un plan de QA, revisar un PR/diff, marcar sobre-ingeniería antes de hacer merge, hacer triage de un bug cotidiano antes de editar | `qa-plan`, `bug-triage`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` |
 | **documentation-writer** | Documentar un módulo, escribir una guía de usuario, **grabar un demo en video**, documentar código legacy | `document-module`, `document-user-guide`, `record-user-demo`, `reverse-document-legacy` |
 | **security-reviewer** | Auditar auth, secretos, IAM, manejo de input; producir un reporte de remediación | `security-audit` |
 

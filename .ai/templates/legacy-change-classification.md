@@ -69,5 +69,5 @@ Write `None` under a heading when that type has no rows.
 
 - Workflow: `.ai/workflows/legacy-assessment.yaml` phase `classification`
 - Skill: `classify-legacy-findings`
-- Not used as this classifier: `.ai/workflows/production-incident.yaml` phase `triage`, and the archived `bug-triage` skill
+- Not used as this classifier: `.ai/workflows/production-incident.yaml` phase `triage`, and `.ai/skills/bug-triage` (day-to-day defects). The copy under `archive/` stays untouched.
 - Evidence, not types: `tech-debt-analysis` and `docs/tech-debt/register.md`

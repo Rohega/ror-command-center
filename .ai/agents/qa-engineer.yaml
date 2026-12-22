@@ -8,10 +8,12 @@ delegation:
     - reviewing a PR/diff for standards, security, or maintainability
     - running ponytail-review or flagging over-engineering before merge
     - QA sign-off before release
+    - triaging a day-to-day bug or defect before any code change
   use_proactively: true
   readonly: true
   pairs_with_skills:
     - qa-plan
+    - bug-triage
     - ponytail-review
     - ponytail-audit
     - ponytail-debt

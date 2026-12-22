@@ -392,6 +392,11 @@ Preview first: `rorcc workflow production-incident --plan` (this kit: **12 decla
 Most phases are **agent-only** (no skill). Fix follows `.ai/standards/git-workflow.md`
 (`hotfix/*` branch). There is **no** invented “hotfix skill”.
 
+A day-to-day defect that is not a live outage uses the skill `bug-triage`
+(`.ai/skills/bug-triage/SKILL.md`). That skill is read-only triage. It is not
+this workflow. A slow path it routes onward uses `performance-audit`, which
+complements `sql-review` and does not replace it.
+
 | Phase | id | What the CLI runs | Gate / note |
 |-------|----|-------------------|-------------|
 | Incident | `incident` | agent `aws-devops-engineer` | Incident commander assigned |
@@ -419,7 +424,7 @@ run, postmortem under `docs/incidents/postmortem-*.md`.
 | `--auto` still asks a question | That is a **gate**. Type `y` only if the gate text is actually satisfied |
 | Agent skips gates (Cursor) | Remind: “stop after each phase; wait for approval” |
 | Two specialists disagree on the API | Do not run backend + frontend in parallel until the ADR exists |
-| Unsure which workflow | New work → `new-feature`; inherited app, full pass on a copy → `legacy-assessment`; document only → `legacy-onboarding`; modernization plan → backlog → `legacy-execution-plan`; outage → `production-incident`; release only → `aws-deployment` |
+| Unsure which workflow | New work → `new-feature`; inherited app, full pass on a copy → `legacy-assessment`; document only → `legacy-onboarding`; modernization plan → backlog → `legacy-execution-plan`; live outage → `production-incident`; day-to-day bug → skill `bug-triage` (not a workflow); release only → `aws-deployment` |
 
 ---
 
@@ -457,7 +462,7 @@ rorcc workflow new-feature --only development,testing
 | `legacy-onboarding` | App Rails heredada — documentar antes de cambiar conducta |
 | `legacy-execution-plan` | Plan de modernización → épicas, historias e iteraciones, sin tracker |
 | `legacy-assessment` | Esa pasada completa, más Docker sobre una copia y clasificación por tipo de cambio |
-| `production-incident` | Incidente en producción |
+| `production-incident` | Incidente en producción. Un bug cotidiano usa la skill `bug-triage`, no este workflow. |
 
 - Si hay `skills:`, el CLI **no** abre chats extra de `agents:` (evita pagar dos veces).
 - Reviews sin archivos (`capistrano-review` sin `config/deploy.rb`) se **omiten**.

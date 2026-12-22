@@ -51,6 +51,8 @@ Adapters under `.claude/skills/`. Canonical bodies stay in `.ai/skills/`.
 | `/review-rails-models` | `review-rails-models` |
 | `/review-db-migrations` | `review-db-migrations` |
 | `/sql-review` | `sql-review` |
+| `/performance-audit` | `performance-audit` |
+| `/bug-triage` | `bug-triage` |
 | `/security-audit` | `security-audit` |
 | `/qa-plan` | `qa-plan` |
 | `/ponytail-review` | `ponytail-review` |

@@ -14,4 +14,4 @@ Key rules:
 - Large table DDL requires online schema change strategy
 
 Agent: `.ai/agents/rails-architect.yaml` (data modeling, migrations, indexing)  
-Skills: `review-db-migrations`, `sql-review`
+Skills: `review-db-migrations`, `sql-review`, `performance-audit`

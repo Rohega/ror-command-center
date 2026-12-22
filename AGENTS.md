@@ -96,7 +96,7 @@ and do not invent omitted ones. Available workflows:
 
 ## Invoke the skills
 
-Reusable capabilities live in `.ai/skills/` (e.g. `create-feature-spec`, `create-execution-plan`, `ponytail-review`, `security-audit`, `document-user-guide`). Read and follow the relevant `SKILL.md` when the request matches its purpose.
+Reusable capabilities live in `.ai/skills/` (e.g. `create-feature-spec`, `create-execution-plan`, `ponytail-review`, `security-audit`, `document-user-guide`, `bug-triage`, `performance-audit`). Read and follow the relevant `SKILL.md` when the request matches its purpose. Day-to-day defects use `bug-triage` (read-only). Live outages stay on `.ai/workflows/production-incident.yaml`.
 
 ## Notes
 
