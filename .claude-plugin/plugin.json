@@ -19,6 +19,7 @@
     "agents",
     "standards"
   ],
+  "icon": "./plugin/logo.png",
   "skills": "./.ai/skills",
   "agents": [
     "./.claude/agents/aws-devops-engineer.md",
