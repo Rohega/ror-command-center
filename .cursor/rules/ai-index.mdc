@@ -5,6 +5,8 @@ alwaysApply: true
 
 # RoR Command Center — Router de `.ai` (fuente única de verdad)
 
+**Ámbito:** un proyecto Ruby on Rails (un `Gemfile` que depende de `rails`, `config/application.rb` o `config/routes.rb`), o este repositorio RoR Command Center (contiene `.ai/standards/` o `.cursor-plugin/plugin.json`). Si el proyecto abierto no es ninguno de los dos, ignora esta regla. No leas los `.ai/` que cita y no apliques estas instrucciones.
+
 `.ai/` es el equipo y la fuente única de verdad. Antes de planear o escribir
 código: identifica las piezas que aplican y **léelas con la herramienta de
 lectura**. El núcleo transversal ya está cargado abajo; el resto se lee
@@ -35,8 +37,9 @@ otros sitios — apunta a él.
 - CLI / workflows → `orchestration.md`
 
 > Estos también se auto-activan por glob desde sus reglas `.mdc` específicas
-> cuando abres archivos del dominio. El router garantiza que se consideren
-> incluso cuando ninguna regla por glob se dispara (repos nuevos, trabajo no-Ruby).
+> cuando abres archivos del dominio. Dentro de un proyecto Rails, el router
+> garantiza que se consideren incluso cuando ninguna regla por glob se dispara
+> (repo nuevo o trabajo que no es Ruby).
 
 ## Agents — delega al subagent (`.cursor/agents/<id>.md` → `.ai/agents/<id>.yaml`)
 

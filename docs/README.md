@@ -4,7 +4,7 @@ Three doors. Pick one and ignore the rest until you need them.
 
 | I want to… | Start here |
 |------------|------------|
-| **Install / use** the framework in a Rails project | [User Manual](USER-MANUAL.md) · [INSTALL (Path A)](INSTALL.md) · [plugin (Cursor / Claude Code)](how-to/install-plugins.md) · [integrations/](integrations/) |
+| **Install / use** the framework in a Rails project | [User Manual](USER-MANUAL.md) · [INSTALL (Path A)](INSTALL.md) · [plugin (Cursor / Claude Code / Codex)](how-to/install-plugins.md) · [integrations/](integrations/) |
 | **Contribute** to this kit (skills, agents, adapters) | [CONTRIBUTING.md](../CONTRIBUTING.md) · [how-to/use-agents.md](how-to/use-agents.md) · [how-to/create-specialist-agent.md](how-to/create-specialist-agent.md) |
 | Study the **warehouse WMS example** (not the framework) | [Example index below](#example-only-warehouse-wms) · [examples/warehouse-wms/](../examples/warehouse-wms/) |
 
@@ -15,7 +15,7 @@ For AI sessions (not humans): root [`AGENTS.md`](../AGENTS.md), [`CLAUDE.md`](..
 ## Install / use
 
 1. [User Manual](USER-MANUAL.md) — choose Path A (IDE), Path B (Ollama), or Docker.
-2. [INSTALL.md](INSTALL.md) — step-by-step for Path A (`install.sh`). [how-to/install-plugins.md](how-to/install-plugins.md) — one Cursor / Claude Code install for every Rails repo.
+2. [INSTALL.md](INSTALL.md) — step-by-step for Path A (`install.sh`). [how-to/install-plugins.md](how-to/install-plugins.md) — one Cursor / Claude Code / Codex install for every Rails repo.
 3. Platform guides: [integrations/](integrations/) (Cursor, Claude Code, Ollama, Codex, …).
 4. Daily use: [how-to/use-agents.md](how-to/use-agents.md) · **[how-to/run-workflows.md](how-to/run-workflows.md)** (`--plan`, verification, resume, run evidence) · [assess a legacy app without changing it](how-to/legacy-assessment.md) · [turn a modernization plan into an execution plan](how-to/legacy-execution-plan.md) · [test the new runtime in an existing project](how-to/test-runtime-existing-project.md) · [rorcc-cli.md](rorcc-cli.md).
 5. CLI runner internals: [modules/workflow-runner.md](modules/workflow-runner.md).

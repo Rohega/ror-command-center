@@ -63,15 +63,24 @@ All rules reference a canonical standard in `.ai/` — they never duplicate it.
 | `documentation.mdc` | `.ai/standards/documentation.md` |
 
 **Why some rules always apply and others don't:**
-`ai-index.mdc`, `project-structure.mdc`, `minimalism.mdc`, and
-`workflow-gates.mdc` are `alwaysApply: true`, so they load in every chat.
+`ai-index.mdc`, `project-structure.mdc`, `minimalism.mdc`,
+`native-agent-orchestration.mdc`, and `workflow-gates.mdc` are `alwaysApply: true`.
+Inside a Rails project, and inside this repository, they load in every chat.
 `ai-index.mdc` is the **router**: it `@`-loads the 9 core standards (collaboration,
 minimalism, development, project-bootstrap, testing, security, git-workflow,
 code-review, documentation) and lists every agent, skill, workflow, and domain
-standard so the agent always considers `.ai/` — even on greenfield projects or
-non-Ruby work where no glob matches. `workflow-gates.mdc` keeps the Definition of
-Done in scope. The domain rules activate by file glob (e.g. `rails.mdc` activates
-when you touch `app/**/*.rb`). You can also force any rule by `@`-mentioning its file.
+standard so the agent always considers `.ai/` — even on a greenfield Rails app or
+non-Ruby work inside that app, where no glob matches. `workflow-gates.mdc` keeps
+the Definition of Done in scope. The `rorcc workflow … --plan` command in that
+rule is optional when the plugin is installed without the local CLI: classify
+from the workflow YAML instead. The domain rules activate by file glob (e.g.
+`rails.mdc` activates when you touch `app/**/*.rb`). You can also force any rule
+by `@`-mentioning its file.
+
+Those always-on rules, and the plugin-only `rorcc-plugin.mdc`, say they apply
+only to a Ruby on Rails project or to this repository. On an unrelated repo,
+ignore them. Globs stay off those rules so a new Rails app still gets the
+router before any Ruby file exists.
 
 **Hard gates (`.cursor/hooks.json`):** beyond advisory rules, Cursor hooks
 deterministically block direct pushes to `main`/`master`/`develop`, flag staged

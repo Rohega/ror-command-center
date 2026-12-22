@@ -2,15 +2,27 @@
 # Format: <pattern> <@github-username or @org/team>
 # Last match wins. Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
-# Default owner for everything
-*                           @Donchitos
+# Default owner
+*                               @Rohega
 
-# Core configuration — owner review required
-CLAUDE.md                   @Donchitos
-.claude/                    @Donchitos
-settings.json               @Donchitos
+# Canonical definitions (skills, agents, standards, workflows, templates)
+/.ai/                           @Rohega
 
-# Skills and agents — high-impact, review carefully
-.claude/skills/             @Donchitos
-.claude/agents/             @Donchitos
-.claude/hooks/              @Donchitos
+# Platform adapters and plugin manifests
+/AGENTS.md                      @Rohega
+/CLAUDE.md                      @Rohega
+/.cursor/                       @Rohega
+/.claude/                       @Rohega
+/.cursor-plugin/                @Rohega
+/.claude-plugin/                @Rohega
+/.codex-plugin/                 @Rohega
+/plugin/                        @Rohega
+
+# Installer, CLI, tests, and security policy
+/install.sh                     @Rohega
+/setup.sh                       @Rohega
+/uninstall.sh                   @Rohega
+/cli/                           @Rohega
+/lib/                           @Rohega
+/tests/                         @Rohega
+/SECURITY.md                    @Rohega

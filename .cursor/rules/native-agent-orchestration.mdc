@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Native agent orchestration
 
+**Applies to:** a Ruby on Rails project (a `Gemfile` that depends on `rails`, `config/application.rb`, or `config/routes.rb`), or the RoR Command Center repository (it contains `.ai/standards/` or `.cursor-plugin/plugin.json`). If the open project is neither, ignore this rule. Do not read the referenced `.ai/` files and do not apply these instructions.
+
 @.ai/standards/native-agent-orchestration.md
 
 The RORCC Task Router decides **what** work is earned. Cursor decides only
