@@ -5,6 +5,8 @@ alwaysApply: true
 
 # RoR Command Center plugin
 
+**Applies to:** a Ruby on Rails project (a `Gemfile` that depends on `rails`, `config/application.rb`, or `config/routes.rb`), or the RoR Command Center repository (it contains `.ai/standards/` or `.cursor-plugin/plugin.json`). If the open project is neither, ignore this rule. Do not read the referenced `.ai/` files and do not apply these instructions.
+
 This plugin packages RoR Command Center for any Ruby on Rails project.
 
 Canonical skills, standards, agents, workflows, and templates are in this plugin under `.ai/`. Cursor rules are `.cursor/rules/`. Cursor subagents are `.cursor/agents/`. The plugin root is the directory that contains `.cursor-plugin/plugin.json`.

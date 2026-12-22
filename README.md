@@ -56,7 +56,7 @@ cd ror-command-center && git pull
 
 ## Install once as a plugin
 
-Cursor and Claude Code can load the skills, rules, and agents from this repository without copying `.ai/` into each app. Per-repo `./install.sh` stays as it is. The `rorcc` CLI and `lib/rorcc/docker-legacy/` stay on the machine that has the clone.
+Cursor and Claude Code can load the skills, rules, and agents from this repository without copying `.ai/` into each app. Codex can use the same skills from `~/.agents/skills/` or from [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json). Per-repo `./install.sh` stays as it is. The `rorcc` CLI and `lib/rorcc/docker-legacy/` stay on the machine that has the clone.
 
 Guide: [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md).
 
@@ -143,6 +143,7 @@ Spanish copy-paste of the same commands: [User Manual §4.3](docs/USER-MANUAL.md
 | Cursor | [docs/integrations/cursor.md](docs/integrations/cursor.md) |
 | Claude Code | [docs/integrations/claude-code.md](docs/integrations/claude-code.md) |
 | Cursor or Claude Code plugin (any Rails repo) | [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md) |
+| OpenAI Codex plugin / personal skills | [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md) · [docs/integrations/codex.md](docs/integrations/codex.md) |
 | Ollama / `rorcc` | [docs/integrations/ollama.md](docs/integrations/ollama.md) |
 | Codex / Copilot / ChatGPT / Gemini | [docs/integrations/](docs/integrations/) |
 
@@ -153,4 +154,5 @@ Spanish copy-paste of the same commands: [User Manual §4.3](docs/USER-MANUAL.md
 - Contribute: [CONTRIBUTING.md](CONTRIBUTING.md)  
 - From Game Studio: [UPGRADING.md](UPGRADING.md) (`archive/game-studio-original/`)  
 - Security: follow `.ai/standards/security.md`; never commit secrets  
-- License: MIT — [LICENSE](LICENSE)
+- License: MIT — [LICENSE](LICENSE). Original copyright Donchitos. Maintainer: [Rohega](https://github.com/Rohega).
+- `ponytail-review`, `ponytail-audit`, `ponytail-debt`, and `.ai/standards/minimalism.md` are adapted from [ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert (MIT).

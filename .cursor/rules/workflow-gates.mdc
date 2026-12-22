@@ -5,14 +5,18 @@ alwaysApply: true
 
 # Engineering Gates — Definition of Done
 
+**Applies to:** a Ruby on Rails project (a `Gemfile` that depends on `rails`, `config/application.rb`, or `config/routes.rb`), or the RoR Command Center repository (it contains `.ai/standards/` or `.cursor-plugin/plugin.json`). If the open project is neither, ignore this rule. Do not read the referenced `.ai/` files and do not apply these instructions.
+
 Follow the canonical standard: **`.ai/standards/orchestration.md`**
 (Proportional Definition of Done). Do not invent extra artifacts.
 
 **Artifacts are earned by complexity, risk, or uncertainty.**
 
-Classify once (S/M/L/XL + signals) via `rorcc workflow new-feature --plan --request "…"`,
-then honor `.ai/workflows/new-feature.yaml` `applies_when`. Empty classification
-keeps the path router only.
+Classify once (S/M/L/XL + signals). When the `rorcc` CLI is installed, run
+`rorcc workflow new-feature --plan --request "…"`. When that CLI is not installed
+(plugin only, no local CLI), skip the command and classify from
+`.ai/workflows/new-feature.yaml` and `.ai/standards/orchestration.md`.
+Then honor `applies_when`. Empty classification keeps the path router only.
 
 ## Never skip
 

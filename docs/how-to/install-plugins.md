@@ -4,7 +4,7 @@
 
 **Audience:** Rohega and a teammate who want the skills, rules, and agents in every Rails project.
 **Goal:** Install once in Cursor and in Claude Code. Leave per-repo `./install.sh` working as it does today.
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-21
 
 The plugin is this repository. Manifests point at the canonical directories. Skill bodies stay in `.ai/skills/`; nothing is copied into a second skills tree.
 
@@ -13,6 +13,7 @@ The plugin is this repository. Manifests point at the canonical directories. Ski
 | `.cursor-plugin/plugin.json` | Cursor plugin. One plugin at the repo root, which is what a later public Marketplace submission expects. |
 | `.claude-plugin/plugin.json` | Claude Code plugin. |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace so `/plugin marketplace add` can see the plugin. |
+| `.codex-plugin/plugin.json` | OpenAI Codex plugin. `skills` is `./.ai/skills`. The logo is `./plugin/logo.png`. |
 
 There is no `.cursor-plugin/marketplace.json`. Cursor uses that file only for a repository that ships several plugins.
 
@@ -27,7 +28,9 @@ There is no `.cursor-plugin/marketplace.json`. Cursor uses that file only for a 
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, listed one file at a time because the Claude manifest does not accept an agents directory. |
 | Where `.ai/` lives | Plugin root (the directory that contains `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, printed at session start by `plugin/claude/session-start.sh` |
 
-`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app. `plugin/logo.png` is the official logo (`logo` in the Cursor manifest, `icon` in the Claude Code manifest). It stays under `plugin/`, so `./install.sh` does not copy it into an app either.
+`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app. `plugin/logo.png` is the official logo (`logo` in the Cursor manifest, `icon` in the Claude Code manifest, `interface.logo` in the Codex manifest). It stays under `plugin/`, so `./install.sh` does not copy it into an app either.
+
+`ai-index`, `minimalism`, `native-agent-orchestration`, `project-structure`, `workflow-gates`, and `rorcc-plugin` stay `alwaysApply: true`. A Rails app and this repository still get them in every chat, including a new app before any Ruby file exists. Each rule says it applies only to a Ruby on Rails project or to this repository. On an unrelated repo, ignore them. `rorcc workflow` is optional when the plugin is installed without the local CLI.
 
 When the open project already has its own `.ai/`, that copy wins. The plugin does not replace a per-repo install.
 
@@ -42,7 +45,7 @@ These are not plugin components. They run only where this repository is checked 
 
 Workflows (`.ai/workflows/`) are YAML the CLI executes. They are not a Cursor or Claude plugin component. With the plugin installed, an agent can still read that YAML from the plugin root. Running `rorcc workflow` still needs the CLI on the machine.
 
-Per-repo use is unchanged: `./install.sh /path/to/your-app` still copies `.ai/`, `.cursor/`, and `.claude/` into that app. The plugin manifests are not in that copy list.
+Per-repo use is unchanged: `./install.sh /path/to/your-app` still copies `.ai/`, `.cursor/`, and `.claude/` into that app. `.cursor-plugin/`, `.claude-plugin/`, and `.codex-plugin/` are not in that copy list.
 
 ---
 
@@ -121,6 +124,61 @@ The SessionStart hook prints the plugin root. Skills and agents that mention `.a
 
 ---
 
+## OpenAI Codex
+
+Per-repo Codex still starts at [docs/integrations/codex.md](../integrations/codex.md) (`AGENTS.md`). The two paths below do not change `./install.sh`.
+
+### Personal skills (every project)
+
+Codex loads user skills from `~/.agents/skills/<name>/SKILL.md`. Copy each skill directory. Do not copy the rest of the repo, and do not delete skills you already keep in that folder.
+
+```bash
+git clone https://github.com/Rohega/ror-command-center.git
+mkdir -p ~/.agents/skills
+for dir in ror-command-center/.ai/skills/*/; do
+  name="$(basename "$dir")"
+  mkdir -p ~/.agents/skills/"$name"
+  rsync -a --delete "$dir" ~/.agents/skills/"$name"/
+done
+```
+
+Restart Codex. In a Rails app, ask for a skill by name (`create-feature-spec`, `security-audit`). Standards stay in the clone under `.ai/standards/`. When the app has no `.ai/`, point Codex at that clone or attach the standard the skill names. After `git pull`, run the same loop. `rsync --delete` only replaces that one skill directory.
+
+### Native `.codex-plugin/plugin.json`
+
+The clone is the plugin root. [`.codex-plugin/plugin.json`](../../.codex-plugin/plugin.json) follows the [openai/plugins](https://github.com/openai/plugins) manifest: `skills` is `./.ai/skills` and `interface.logo` / `interface.composerIcon` are `./plugin/logo.png`. Codex reads skills from the plugin root. It does not need a second skills tree.
+
+To install that package locally, copy the clone (the directory that contains `.codex-plugin/plugin.json`) and point a personal marketplace entry at it. Merge the entry into `~/.agents/plugins/marketplace.json` if that file already lists other plugins.
+
+```bash
+git clone https://github.com/Rohega/ror-command-center.git
+cd ror-command-center
+mkdir -p ~/.codex/plugins
+rsync -a --delete --exclude '.git/' ./ ~/.codex/plugins/ror-command-center/
+```
+
+```json
+{
+  "name": "local",
+  "plugins": [
+    {
+      "name": "ror-command-center",
+      "source": { "source": "local", "path": "./.codex/plugins/ror-command-center" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Coding"
+    }
+  ]
+}
+```
+
+`source.path` is relative to the marketplace root (`~` for `~/.agents/plugins/marketplace.json`). Restart Codex or the ChatGPT desktop app, then install **RoR Command Center** from that local source. `./install.sh` does not copy `.codex-plugin/`.
+
+### ChatGPT Projects
+
+A ChatGPT Project does not read `.codex-plugin/plugin.json`. Put the project instructions and the upload list from [docs/integrations/chatgpt.md](../integrations/chatgpt.md) into the Project. The ChatGPT desktop app can install this plugin when it loads Codex plugins. A Project only sees files you upload.
+
+---
+
 ## Later: public Cursor Marketplace
 
 Not required for the owner and a teammate. When you submit:
@@ -137,7 +195,7 @@ Not required for the owner and a teammate. When you submit:
 
 **Audiencia:** Rohega y un compañero que quieren los skills, las rules y los agents en cada proyecto Rails.
 **Objetivo:** instalar una vez en Cursor y en Claude Code, sin romper `./install.sh` por repositorio.
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-21
 
 El plugin es este repositorio. Los manifiestos apuntan a los directorios canónicos. Los skills siguen en `.ai/skills/`.
 
@@ -146,6 +204,7 @@ El plugin es este repositorio. Los manifiestos apuntan a los directorios canóni
 | `.cursor-plugin/plugin.json` | Plugin de Cursor. Un solo plugin en la raíz, listo para un envío futuro al Marketplace. |
 | `.claude-plugin/plugin.json` | Plugin de Claude Code. |
 | `.claude-plugin/marketplace.json` | Marketplace de Claude Code para `/plugin marketplace add`. |
+| `.codex-plugin/plugin.json` | Plugin de OpenAI Codex. `skills` es `./.ai/skills`. El logo es `./plugin/logo.png`. |
 
 No hay `.cursor-plugin/marketplace.json`. Cursor lo usa solo cuando el repo publica varios plugins.
 
@@ -158,7 +217,9 @@ No hay `.cursor-plugin/marketplace.json`. Cursor lo usa solo cuando el repo publ
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, archivo por archivo. |
 | Dónde está `.ai/` | Raíz del plugin (la carpeta de `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, que imprime `plugin/claude/session-start.sh` al iniciar la sesión |
 
-`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app. `plugin/logo.png` es el logo oficial (`logo` en el manifiesto de Cursor, `icon` en el de Claude Code). Sigue bajo `plugin/`, así que `./install.sh` tampoco lo copia a la app.
+`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app. `plugin/logo.png` es el logo oficial (`logo` en el manifiesto de Cursor, `icon` en el de Claude Code, `interface.logo` en el de Codex). Sigue bajo `plugin/`, así que `./install.sh` tampoco lo copia a la app.
+
+`ai-index`, `minimalism`, `native-agent-orchestration`, `project-structure`, `workflow-gates` y `rorcc-plugin` siguen en `alwaysApply: true`. Una app Rails y este repositorio las reciben en cada chat, también en una app nueva antes de que exista un archivo Ruby. Cada regla dice que aplica solo a un proyecto Ruby on Rails o a este repositorio. En un repo que no es ninguno de los dos, se ignoran. `rorcc workflow` es opcional cuando el plugin está instalado sin el CLI local.
 
 Si el proyecto abierto ya tiene su propio `.ai/`, manda esa copia.
 
@@ -173,7 +234,7 @@ No viajan con el plugin:
 
 Los workflows (`.ai/workflows/`) los ejecuta el CLI. No son un componente del plugin. El agente puede leer el YAML desde la raíz del plugin; `rorcc workflow` necesita el CLI instalado.
 
-`./install.sh /ruta/a/tu-app` sigue copiando `.ai/`, `.cursor/` y `.claude/` a esa app. Los manifiestos no entran en esa copia.
+`./install.sh /ruta/a/tu-app` sigue copiando `.ai/`, `.cursor/` y `.claude/` a esa app. `.cursor-plugin/`, `.claude-plugin/` y `.codex-plugin/` no entran en esa copia.
 
 ### Cursor — probar en local
 
@@ -236,6 +297,50 @@ Actualizar:
 ```
 
 El hook de SessionStart imprime la raíz del plugin. Si la app no tiene `.ai/`, los skills y agents leen `.ai/...` desde esa raíz.
+
+### OpenAI Codex
+
+Codex por repositorio sigue en [docs/integrations/codex.md](../integrations/codex.md) (`AGENTS.md`). Estas dos vías no cambian `./install.sh`.
+
+**Skills personales (cualquier proyecto).** Codex carga `~/.agents/skills/<name>/SKILL.md`. Copia cada directorio de skill. No copies el resto del repo y no borres skills que ya tengas ahí.
+
+```bash
+git clone https://github.com/Rohega/ror-command-center.git
+mkdir -p ~/.agents/skills
+for dir in ror-command-center/.ai/skills/*/; do
+  name="$(basename "$dir")"
+  mkdir -p ~/.agents/skills/"$name"
+  rsync -a --delete "$dir" ~/.agents/skills/"$name"/
+done
+```
+
+Reinicia Codex. En una app Rails pide el skill por nombre (`create-feature-spec`, `security-audit`). Los standards siguen en el clone, bajo `.ai/standards/`. Si la app no tiene `.ai/`, apunta Codex a ese clone o adjunta el standard que nombra el skill. Tras `git pull`, corre el mismo bucle. `rsync --delete` solo reemplaza ese directorio de skill.
+
+**Manifiesto nativo `.codex-plugin/plugin.json`.** El clone es la raíz del plugin. `skills` es `./.ai/skills` y `interface.logo` / `interface.composerIcon` son `./plugin/logo.png`. Para instalar ese paquete, copia el clone (la carpeta que contiene `.codex-plugin/plugin.json`) y apunta una entrada del marketplace personal a esa copia. Si `~/.agents/plugins/marketplace.json` ya lista otros plugins, agrega la entrada; no reemplaces el archivo.
+
+```bash
+cd ror-command-center
+mkdir -p ~/.codex/plugins
+rsync -a --delete --exclude '.git/' ./ ~/.codex/plugins/ror-command-center/
+```
+
+```json
+{
+  "name": "local",
+  "plugins": [
+    {
+      "name": "ror-command-center",
+      "source": { "source": "local", "path": "./.codex/plugins/ror-command-center" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Coding"
+    }
+  ]
+}
+```
+
+`source.path` es relativo a la raíz del marketplace (`~` para `~/.agents/plugins/marketplace.json`). Reinicia Codex o la app de escritorio de ChatGPT e instala **RoR Command Center** desde esa fuente local. `./install.sh` no copia `.codex-plugin/`.
+
+**Proyectos de ChatGPT.** Un Project de ChatGPT no lee `.codex-plugin/plugin.json`. Usa las instrucciones y la lista de archivos de [docs/integrations/chatgpt.md](../integrations/chatgpt.md). La app de escritorio de ChatGPT puede instalar este plugin cuando carga plugins de Codex. Un Project solo ve los archivos que subes.
 
 ### Más adelante: Cursor Marketplace público
 

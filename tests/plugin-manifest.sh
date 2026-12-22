@@ -351,8 +351,87 @@ if market is not None:
         if overlap:
             fail(f"marketplace entry must not redeclare components: {sorted(overlap)}")
 
+codex = load_json(".codex-plugin/plugin.json")
+if codex is not None:
+    expected = {
+        "name",
+        "version",
+        "description",
+        "author",
+        "homepage",
+        "repository",
+        "license",
+        "keywords",
+        "skills",
+        "interface",
+    }
+    if set(codex) != expected:
+        fail(f"codex plugin.json keys must be {sorted(expected)}")
+    if not isinstance(codex, dict):
+        fail("codex plugin.json is not an object")
+    else:
+        if codex.get("name") != NAME or not KEBAB.match(str(codex.get("name", ""))):
+            fail(f"codex plugin.json name must be {NAME}")
+        description = codex.get("description")
+        if not isinstance(description, str) or len(description.strip()) < 20:
+            fail("codex plugin.json description is missing or too short")
+        if codex.get("version") != VERSION or not SEMVER.match(str(codex.get("version", ""))):
+            fail(f"codex plugin.json version must be {VERSION}")
+        author = codex.get("author")
+        if not isinstance(author, dict) or author.get("name") != "Rohega":
+            fail("codex plugin.json author.name must be Rohega")
+        elif set(author) - {"name", "email", "url"}:
+            fail(f"codex plugin.json author has unsupported keys: {sorted(set(author) - {'name', 'email', 'url'})}")
+        if codex.get("homepage") != REPO or codex.get("repository") != REPO:
+            fail(f"codex plugin.json homepage/repository must be {REPO}")
+        if codex.get("license") != "MIT":
+            fail("codex plugin.json license must be MIT")
+        if codex.get("keywords") != KEYWORDS:
+            fail("codex plugin.json keywords mismatch")
+        if codex.get("skills") != "./.ai/skills":
+            fail("codex skills must point at ./.ai/skills")
+        check_skill_dir(resolve_rel("./.ai/skills", "codex skills"), "codex skills")
+        interface = codex.get("interface")
+        if not isinstance(interface, dict):
+            fail("codex interface must be an object")
+        else:
+            if interface.get("displayName") != "RoR Command Center":
+                fail("codex interface.displayName mismatch")
+            if interface.get("developerName") != "Rohega":
+                fail("codex interface.developerName must be Rohega")
+            for key in ("logo", "composerIcon"):
+                raw = interface.get(key)
+                if raw != LOGO:
+                    fail(f"codex interface.{key} must be {LOGO}")
+                else:
+                    check_png(resolve_rel(raw, f"codex {key}"), f"codex {key}")
+            for key, raw in interface.items():
+                if isinstance(raw, str) and raw.startswith("./"):
+                    resolve_rel(raw, f"codex interface.{key}")
+
+scoped_rules = (
+    ".cursor/rules/ai-index.mdc",
+    ".cursor/rules/minimalism.mdc",
+    ".cursor/rules/native-agent-orchestration.mdc",
+    ".cursor/rules/project-structure.mdc",
+    ".cursor/rules/workflow-gates.mdc",
+    "plugin/cursor/rules/rorcc-plugin.mdc",
+)
+for rel in scoped_rules:
+    text = (root / rel).read_text(encoding="utf-8")
+    if "alwaysApply: true" not in text:
+        fail(f"{rel} must stay alwaysApply: true so per-repo chats still load it")
+    lowered = text.lower()
+    if "ruby on rails" not in lowered or ("ignore" not in lowered and "ignora" not in lowered):
+        fail(f"{rel} must say it applies only to a Ruby on Rails project")
+gates = " ".join((root / ".cursor/rules/workflow-gates.mdc").read_text(encoding="utf-8").split())
+if "rorcc workflow new-feature --plan" not in gates:
+    fail("workflow-gates must keep the optional rorcc plan command")
+if "When that CLI is not installed" not in gates:
+    fail("workflow-gates must say the rorcc CLI is optional without a local install")
+
 install = (root / "install.sh").read_text(encoding="utf-8")
-for forbidden in ('".cursor-plugin"', '".claude-plugin"', '"plugin"'):
+for forbidden in ('".cursor-plugin"', '".claude-plugin"', '".codex-plugin"', '"plugin"'):
     if forbidden in install:
         fail(f"install.sh must not copy {forbidden} into target apps")
 

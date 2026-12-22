@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Project Structure
 
+**Applies to:** a Ruby on Rails project (a `Gemfile` that depends on `rails`, `config/application.rb`, or `config/routes.rb`), or the RoR Command Center repository (it contains `.ai/standards/` or `.cursor-plugin/plugin.json`). If the open project is neither, ignore this rule. Do not read the referenced `.ai/` files and do not apply these instructions.
+
 **Single source of truth:** `.ai/`
 
 | Directory | Purpose |

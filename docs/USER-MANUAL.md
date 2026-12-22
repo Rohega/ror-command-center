@@ -133,7 +133,8 @@ cd ror-command-center && git pull
 
 **Alternativa — plugin, sin copiar el framework.** Para usar skills, rules y
 agents en cualquier proyecto Rails sin correr `install.sh` en cada repo, instala
-el plugin de Cursor o de Claude Code:
+el plugin de Cursor o de Claude Code, o copia los skills a Codex
+(`~/.agents/skills/`):
 [how-to/install-plugins.md](how-to/install-plugins.md).
 El CLI `rorcc` y `lib/rorcc/docker-legacy/` no van dentro del plugin.
 

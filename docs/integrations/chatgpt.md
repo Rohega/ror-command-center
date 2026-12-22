@@ -5,6 +5,12 @@
 
 ## Custom GPT / Project Instructions
 
+A ChatGPT Project does not load `.codex-plugin/plugin.json`. Use the instructions
+below and upload the files in the next section. Codex personal skills
+(`~/.agents/skills/`) and the native Codex manifest are in
+[../how-to/install-plugins.md](../how-to/install-plugins.md#openai-codex). The
+ChatGPT desktop app can install that plugin when it loads Codex plugins.
+
 Add to your Custom GPT or ChatGPT Project instructions:
 
 ```

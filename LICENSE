@@ -2,6 +2,8 @@ MIT License
 
 Copyright (c) 2026 Donchitos
 
+Maintainer: Rohega (https://github.com/Rohega)
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -19,3 +21,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Third-party attribution
+
+The skills `ponytail-review`, `ponytail-audit`, and `ponytail-debt`
+(`.ai/skills/ponytail-review/`, `.ai/skills/ponytail-audit/`,
+`.ai/skills/ponytail-debt/`) and the standard `.ai/standards/minimalism.md`
+are adapted from ponytail by Dietrich Gebert:
+
+https://github.com/DietrichGebert/ponytail
+
+That work is MIT licensed. Its copyright notice:
+
+Copyright (c) 2026 DietrichGebert
+
+The permission notice above applies to that portion as well.

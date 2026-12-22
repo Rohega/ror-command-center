@@ -129,7 +129,7 @@ Full flags (`--auto`, `--only`, `--skip`, `--full`): [how-to/run-workflows.md](h
 ## What is excluded
 
 - `examples/`, `archive/`, `production/`, `.git/`
-- Repo meta files: `README.md`, `CONTRIBUTING.md`, `UPGRADING.md`, `SECURITY.md`, `LICENSE`, `.github/FUNDING.yml`, `.github/CODEOWNERS`
+- Repo meta files: `README.md`, `CONTRIBUTING.md`, `UPGRADING.md`, `SECURITY.md`, `LICENSE`, `.github/CODEOWNERS`
 - Warehouse-mvp example docs (unless `--with-examples`)
 - `.claude/settings.local.json` (local-only)
 

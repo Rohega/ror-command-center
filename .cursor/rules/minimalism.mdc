@@ -6,6 +6,8 @@ alwaysApply: true
 
 # Minimalism — Lazy Senior Engineer
 
+**Applies to:** a Ruby on Rails project (a `Gemfile` that depends on `rails`, `config/application.rb`, or `config/routes.rb`), or the RoR Command Center repository (it contains `.ai/standards/` or `.cursor-plugin/plugin.json`). If the open project is neither, ignore this rule. Do not read the referenced `.ai/` files and do not apply these instructions.
+
 Follow the canonical standard: **`.ai/standards/minimalism.md`**
 
 Lazy means efficient, not careless. The best code is the code never written.

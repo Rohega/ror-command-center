@@ -4,6 +4,12 @@ Modern Codex auto-loads `AGENTS.md` from the project root, which now carries the
 `.ai/` router (core standards + domain routing). For deeper context, load the
 relevant `.ai/` files explicitly at session start.
 
+To use the skills in every project without `./install.sh`, copy them to
+`~/.agents/skills/` or install the native manifest at `.codex-plugin/plugin.json`.
+Steps: [../how-to/install-plugins.md](../how-to/install-plugins.md#openai-codex).
+A ChatGPT Project does not read that manifest; see
+[chatgpt.md](chatgpt.md).
+
 ## Minimum Context
 
 `AGENTS.md` loads automatically and points to the team. When you need the full

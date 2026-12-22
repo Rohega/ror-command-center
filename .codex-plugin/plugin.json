@@ -1,0 +1,32 @@
+{
+  "name": "ror-command-center",
+  "version": "0.1.0",
+  "description": "Ruby on Rails skills, coding rules, and specialist agents for any Rails app. Loads RoR Command Center without copying it into each repository.",
+  "author": {
+    "name": "Rohega",
+    "url": "https://github.com/Rohega"
+  },
+  "homepage": "https://github.com/Rohega/ror-command-center",
+  "repository": "https://github.com/Rohega/ror-command-center",
+  "license": "MIT",
+  "keywords": [
+    "rails",
+    "ruby",
+    "ruby-on-rails",
+    "hotwire",
+    "skills",
+    "agents",
+    "standards"
+  ],
+  "skills": "./.ai/skills",
+  "interface": {
+    "displayName": "RoR Command Center",
+    "shortDescription": "Rails skills, rules, and specialist agents",
+    "longDescription": "Ruby on Rails skills, coding rules, and specialist agents for any Rails app. Skills stay in .ai/skills. The logo is plugin/logo.png.",
+    "developerName": "Rohega",
+    "category": "Coding",
+    "websiteURL": "https://github.com/Rohega/ror-command-center",
+    "logo": "./plugin/logo.png",
+    "composerIcon": "./plugin/logo.png"
+  }
+}
