@@ -4,9 +4,11 @@
 
 **Audience:** Rohega and a teammate who want the skills, rules, and agents in every Rails project.
 **Goal:** Install once in Cursor and in Claude Code. Leave per-repo `./install.sh` working as it does today.
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-22
 
 The plugin is this repository. Manifests point at the canonical directories. Skill bodies stay in `.ai/skills/`; nothing is copied into a second skills tree.
+
+Grok Bot is a separate adoption path. It does not use these plugin manifests. Guide: [docs/integrations/grokbot.md](../integrations/grokbot.md).
 
 | Manifest | Role |
 |----------|------|
@@ -28,7 +30,7 @@ There is no `.cursor-plugin/marketplace.json`. Cursor uses that file only for a 
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, listed one file at a time because the Claude manifest does not accept an agents directory. |
 | Where `.ai/` lives | Plugin root (the directory that contains `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, printed at session start by `plugin/claude/session-start.sh` |
 
-`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app. `plugin/logo.png` is the official logo (`logo` in the Cursor manifest, `icon` in the Claude Code manifest, `interface.logo` in the Codex manifest). It stays under `plugin/`, so `./install.sh` does not copy it into an app either.
+`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app. `plugin/logo.png` is the official logo (`logo` in the Cursor manifest, `icon` in the Claude Code manifest, `interface.logo` in the Codex manifest). It stays under `plugin/`, so `./install.sh` does not copy it into an app either. `plugin/grokbot/` is the Grok Bot adapter ([docs/integrations/grokbot.md](../integrations/grokbot.md)); `./install.sh` does not copy `plugin/` into an app.
 
 `ai-index`, `minimalism`, `native-agent-orchestration`, `project-structure`, `workflow-gates`, and `rorcc-plugin` stay `alwaysApply: true`. A Rails app and this repository still get them in every chat, including a new app before any Ruby file exists. Each rule says it applies only to a Ruby on Rails project or to this repository. On an unrelated repo, ignore them. `rorcc workflow` is optional when the plugin is installed without the local CLI.
 
@@ -195,9 +197,11 @@ Not required for the owner and a teammate. When you submit:
 
 **Audiencia:** Rohega y un compañero que quieren los skills, las rules y los agents en cada proyecto Rails.
 **Objetivo:** instalar una vez en Cursor y en Claude Code, sin romper `./install.sh` por repositorio.
-**Última actualización:** 2026-12-21
+**Última actualización:** 2026-12-22
 
 El plugin es este repositorio. Los manifiestos apuntan a los directorios canónicos. Los skills siguen en `.ai/skills/`.
+
+Grok Bot es otra vía de adopción. No usa estos manifiestos. Guía: [docs/integrations/grokbot.md](../integrations/grokbot.md).
 
 | Manifiesto | Para qué |
 |------------|----------|
@@ -217,7 +221,7 @@ No hay `.cursor-plugin/marketplace.json`. Cursor lo usa solo cuando el repo publ
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, archivo por archivo. |
 | Dónde está `.ai/` | Raíz del plugin (la carpeta de `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, que imprime `plugin/claude/session-start.sh` al iniciar la sesión |
 
-`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app. `plugin/logo.png` es el logo oficial (`logo` en el manifiesto de Cursor, `icon` en el de Claude Code, `interface.logo` en el de Codex). Sigue bajo `plugin/`, así que `./install.sh` tampoco lo copia a la app.
+`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app. `plugin/logo.png` es el logo oficial (`logo` en el manifiesto de Cursor, `icon` en el de Claude Code, `interface.logo` en el de Codex). Sigue bajo `plugin/`, así que `./install.sh` tampoco lo copia a la app. `plugin/grokbot/` es el adaptador de Grok Bot ([docs/integrations/grokbot.md](../integrations/grokbot.md)); `./install.sh` no copia `plugin/` a la app.
 
 `ai-index`, `minimalism`, `native-agent-orchestration`, `project-structure`, `workflow-gates` y `rorcc-plugin` siguen en `alwaysApply: true`. Una app Rails y este repositorio las reciben en cada chat, también en una app nueva antes de que exista un archivo Ruby. Cada regla dice que aplica solo a un proyecto Ruby on Rails o a este repositorio. En un repo que no es ninguno de los dos, se ignoran. `rorcc workflow` es opcional cuando el plugin está instalado sin el CLI local.
 

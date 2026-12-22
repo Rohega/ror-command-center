@@ -18,6 +18,7 @@ only.
 |------------|-------|---------------|
 | Use the framework in my existing Rails project with Cursor / Claude | [Installation](#installation-path-a) | No |
 | Use the skills and rules in every Rails project without copying `.ai/` | [Install the plugin](docs/how-to/install-plugins.md) | No |
+| Use RoR Command Center from Grok Bot | [Grok Bot](docs/integrations/grokbot.md) | No |
 | Run the AI specialists locally — no cloud, no API keys | [Local AI with Ollama](#local-ai-with-ollama) | Yes |
 | Start a brand-new project with no local Ruby/Rails | [New project with Docker](#new-project-with-docker) | No |
 
@@ -144,6 +145,7 @@ Spanish copy-paste of the same commands: [User Manual §4.3](docs/USER-MANUAL.md
 | Claude Code | [docs/integrations/claude-code.md](docs/integrations/claude-code.md) |
 | Cursor or Claude Code plugin (any Rails repo) | [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md) |
 | OpenAI Codex plugin / personal skills | [docs/how-to/install-plugins.md](docs/how-to/install-plugins.md) · [docs/integrations/codex.md](docs/integrations/codex.md) |
+| Grok Bot | [docs/integrations/grokbot.md](docs/integrations/grokbot.md) |
 | Ollama / `rorcc` | [docs/integrations/ollama.md](docs/integrations/ollama.md) |
 | Codex / Copilot / ChatGPT / Gemini | [docs/integrations/](docs/integrations/) |
 
