@@ -14,7 +14,9 @@ fi
 python3 - "$ROOT" <<'PY'
 import json
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
 
 root = Path(sys.argv[1]).resolve()
@@ -44,6 +46,8 @@ COMPONENT_KEYS = {
     "mcpServers",
     "rules",
 }
+LOGO = "./plugin/logo.png"
+PNG_SIG = b"\x89PNG\r\n\x1a\n"
 
 
 def fail(message):
@@ -158,6 +162,30 @@ def agent_names(path):
     return sorted(item.name for item in path.glob("*.md") if item.is_file())
 
 
+def check_png(path, label):
+    if path is None or not path.is_file():
+        fail(f"{label} file is missing")
+        return
+    data = path.read_bytes()
+    if len(data) < 33 or not data.startswith(PNG_SIG):
+        fail(f"{label} is not a PNG")
+        return
+    length = int.from_bytes(data[8:12], "big")
+    if length != 13 or data[12:16] != b"IHDR":
+        fail(f"{label} PNG is missing a valid IHDR")
+        return
+    if zlib.crc32(data[12:29]) & 0xFFFFFFFF != int.from_bytes(data[29:33], "big"):
+        fail(f"{label} PNG IHDR checksum is invalid")
+        return
+    width, height = struct.unpack(">II", data[16:24])
+    if (width, height) != (512, 512):
+        fail(f"{label} must be 512x512 (got {width}x{height})")
+    if data[24] not in {1, 2, 4, 8, 16} or data[25] not in {0, 2, 3, 4, 6}:
+        fail(f"{label} PNG has an invalid color type")
+    if b"IEND" not in data[-12:]:
+        fail(f"{label} PNG is missing IEND")
+
+
 cursor = load_json(".cursor-plugin/plugin.json")
 claude = load_json(".claude-plugin/plugin.json")
 market = load_json(".claude-plugin/marketplace.json")
@@ -173,6 +201,7 @@ if cursor is not None:
         "repository",
         "license",
         "keywords",
+        "logo",
         "skills",
         "rules",
         "agents",
@@ -212,6 +241,12 @@ if cursor is not None:
     cursor_agents = agent_names(resolve_rel("./.cursor/agents", "cursor agents"))
     if len(cursor_agents) < 1:
         fail("cursor agents directory is empty")
+    if cursor.get("logo") != LOGO:
+        fail(f"cursor logo must be {LOGO}")
+    check_png(
+        resolve_rel(cursor.get("logo"), "cursor logo") if isinstance(cursor.get("logo"), str) else None,
+        "cursor logo",
+    )
 
 if claude is not None:
     expected = {
@@ -224,6 +259,7 @@ if claude is not None:
         "repository",
         "license",
         "keywords",
+        "icon",
         "skills",
         "agents",
         "hooks",
@@ -231,6 +267,10 @@ if claude is not None:
     if set(claude) != expected:
         fail(f"claude plugin.json keys must be {sorted(expected)}")
     check_metadata(claude, "claude plugin.json", {"name", "email", "url"})
+    if claude.get("icon") != LOGO:
+        fail(f"claude icon must be {LOGO}")
+    if "logo" in claude:
+        fail("claude plugin.json has no logo field; use icon")
     if claude.get("skills") != "./.ai/skills":
         fail("claude skills must point at ./.ai/skills")
     check_skill_dir(resolve_rel("./.ai/skills", "claude skills"), "claude skills")
@@ -304,6 +344,9 @@ if market is not None:
             fail("marketplace plugin author.name must be Rohega")
         if entry.get("keywords") != KEYWORDS:
             fail("marketplace plugin keywords mismatch")
+        listing = {"logo", "icon"} & set(entry)
+        if listing:
+            fail(f"marketplace entry must not declare {sorted(listing)}")
         overlap = COMPONENT_KEYS & set(entry)
         if overlap:
             fail(f"marketplace entry must not redeclare components: {sorted(overlap)}")

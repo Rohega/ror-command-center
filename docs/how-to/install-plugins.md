@@ -27,7 +27,7 @@ There is no `.cursor-plugin/marketplace.json`. Cursor uses that file only for a 
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, listed one file at a time because the Claude manifest does not accept an agents directory. |
 | Where `.ai/` lives | Plugin root (the directory that contains `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, printed at session start by `plugin/claude/session-start.sh` |
 
-`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app.
+`plugin/cursor/rules/rorcc-plugin.mdc` is loaded only by the Cursor plugin. It is not under `.cursor/rules/`, so `./install.sh` does not copy it into an app. `plugin/logo.png` is the official logo (`logo` in the Cursor manifest, `icon` in the Claude Code manifest). It stays under `plugin/`, so `./install.sh` does not copy it into an app either.
 
 When the open project already has its own `.ai/`, that copy wins. The plugin does not replace a per-repo install.
 
@@ -128,7 +128,7 @@ Not required for the owner and a teammate. When you submit:
 1. The repository must be public. Marketplace plugins are open source and reviewed by hand, including later updates.
 2. Submit the repository at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
 3. This repo is a single plugin: `.cursor-plugin/plugin.json` at the root is the manifest. Add `.cursor-plugin/marketplace.json` only if a second plugin is split out.
-4. Before submit: valid relative paths (no `..`, no absolute paths), `LICENSE` (MIT, already present), README plus this how-to, no secrets, and a local install test. A committed logo referenced by a relative `logo` path is recommended; there is no logo yet.
+4. Before submit: valid relative paths (no `..`, no absolute paths), `LICENSE` (MIT, already present), README plus this how-to, no secrets, and a local install test. The logo is committed at `plugin/logo.png` and referenced by the relative `logo` path in `.cursor-plugin/plugin.json`.
 5. Private team distribution does not use that form. Use the team marketplace import above.
 
 ---
@@ -158,7 +158,7 @@ No hay `.cursor-plugin/marketplace.json`. Cursor lo usa solo cuando el repo publ
 | Agents | `.cursor/agents/*.md` | `.claude/agents/*.md`, archivo por archivo. |
 | Dónde está `.ai/` | Raíz del plugin (la carpeta de `.cursor-plugin/plugin.json`) | `CLAUDE_PLUGIN_ROOT`, que imprime `plugin/claude/session-start.sh` al iniciar la sesión |
 
-`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app.
+`rorcc-plugin.mdc` no está en `.cursor/rules/`, así que `./install.sh` no lo copia a la app. `plugin/logo.png` es el logo oficial (`logo` en el manifiesto de Cursor, `icon` en el de Claude Code). Sigue bajo `plugin/`, así que `./install.sh` tampoco lo copia a la app.
 
 Si el proyecto abierto ya tiene su propio `.ai/`, manda esa copia.
 
@@ -244,5 +244,5 @@ No hace falta para el dueño y un compañero. Cuando se envíe:
 1. El repositorio tiene que ser público. Lo revisan a mano, también en cada actualización.
 2. Enviar el repo en [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish).
 3. Este repo es un solo plugin: basta `.cursor-plugin/plugin.json`. `.cursor-plugin/marketplace.json` solo si se separa un segundo plugin.
-4. Antes de enviar: rutas relativas válidas, `LICENSE` (MIT, ya está), README y esta guía, sin secretos, y una prueba local. Un logo en el repo, referenciado con `logo`, es recomendable; todavía no hay.
+4. Antes de enviar: rutas relativas válidas, `LICENSE` (MIT, ya está), README y esta guía, sin secretos, y una prueba local. El logo está en `plugin/logo.png` y el manifiesto de Cursor lo referencia con la ruta relativa `logo`.
 5. La distribución privada del equipo no usa ese formulario. Usa el team marketplace de arriba.

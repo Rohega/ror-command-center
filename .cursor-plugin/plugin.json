@@ -18,6 +18,7 @@
     "agents",
     "standards"
   ],
+  "logo": "./plugin/logo.png",
   "skills": "./.ai/skills",
   "rules": [
     "./plugin/cursor/rules",
