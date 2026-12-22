@@ -112,6 +112,6 @@ Treat upgrades as an incremental, test-guarded project — never a single jump.
 
 - Agent: `.ai/agents/documentation-writer.yaml`
 - Skill: `reverse-document-legacy`, `tech-debt-analysis`, `document-module`, `create-execution-plan` (optional, after the modernization plan)
-- Workflow: `.ai/workflows/legacy-onboarding.yaml`, `.ai/workflows/legacy-execution-plan.yaml` (optional follow-on)
+- Workflow: `.ai/workflows/legacy-onboarding.yaml`, `.ai/workflows/legacy-execution-plan.yaml` (optional follow-on), `.ai/workflows/legacy-assessment.yaml` (read-only chain: those workflows, a Docker check on a copy, and change-type classification). The chain does not replace the other two.
 - Templates: `.ai/templates/legacy-module-audit.md`, `.ai/templates/modernization-plan.md`, `.ai/templates/execution-plan.md`, `.ai/templates/retrospective-adr.md`
 - Standards: `.ai/standards/testing.md`, `.ai/standards/development.md`, `.ai/standards/security.md`, `.ai/standards/postgresql.md`

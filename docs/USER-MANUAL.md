@@ -273,6 +273,7 @@ necesita Ollama ni API keys.
    - feature nueva → `new-feature`
    - release AWS → `aws-deployment`
    - app heredada → `legacy-onboarding`
+   - pasada completa (revisión, Docker sobre una copia, clasificación, planes) → `legacy-assessment` ([how-to](how-to/legacy-assessment.md))
    - plan de modernización → épicas e historias, sin tracker → `legacy-execution-plan` ([how-to](how-to/legacy-execution-plan.md))
    - incidente → `production-incident`
 2. **Previsualiza** (no gasta tokens, no escribe archivos):

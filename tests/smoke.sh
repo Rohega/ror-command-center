@@ -434,7 +434,7 @@ DEP_OUT="$(RORCC_LIB_DIR="$ROOT/lib/rorcc" bash -c '
 rm -f "$DEP_STATE"
 
 # Canonical workflows must still preflight clean (stale roster names would fail here).
-for wf_name in new-feature aws-deployment legacy-onboarding legacy-execution-plan production-incident; do
+for wf_name in new-feature aws-deployment legacy-onboarding legacy-execution-plan legacy-assessment production-incident; do
   preflight_wf "$ROOT/.ai/workflows/$wf_name.yaml" >/dev/null 2>&1 \
     && ok "preflight $wf_name" || bad "preflight $wf_name failed"
 done
@@ -455,6 +455,49 @@ printf '%s\n' "$EX_PLAN" | grep -q 'selected: create-execution-plan' \
   && printf '%s\n' "$EX_PLAN" | grep -q 'Selected units: 1' \
   && ok "legacy-execution-plan selects one skill" \
   || bad "legacy-execution-plan: $EX_PLAN"
+
+LA_PLAN="$(cd "$ROOT" && "$RORCC" workflow legacy-assessment --plan 2>&1)"
+printf '%s\n' "$LA_PLAN" | awk '
+  /id: scope-access/ { seen["scope"]=NR }
+  /id: review/ { seen["review"]=NR }
+  /id: runtime-check/ { seen["runtime"]=NR }
+  /id: classification/ { seen["class"]=NR }
+  /id: modernization-plan/ { seen["modern"]=NR }
+  /id: plan-approval/ { seen["approve"]=NR }
+  /id: execution-plan/ { seen["exec"]=NR }
+  END {
+    ok = seen["scope"] && seen["review"] && seen["runtime"] && seen["class"] && seen["modern"] && seen["approve"] && seen["exec"]
+    ok = ok && seen["scope"] < seen["review"] && seen["review"] < seen["runtime"] && seen["runtime"] < seen["class"]
+    ok = ok && seen["class"] < seen["modern"] && seen["modern"] < seen["approve"] && seen["approve"] < seen["exec"]
+    if (!ok) exit 1
+  }
+' && printf '%s\n' "$LA_PLAN" | grep -q 'selected: classify-legacy-findings' \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'selected: create-architecture-plan' \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'selected: create-execution-plan' \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'Selected units: 3' \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'Declared units: 3' \
+  && [ "$(printf '%s\n' "$LA_PLAN" | grep -c 'selected: none')" -eq 4 ] \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'gate: Scope and access confirmed with the user' \
+  && printf '%s\n' "$LA_PLAN" | grep -q 'gate: Plan approved before any behavior change' \
+  && ok "legacy-assessment chains review, runtime, classification, and both plans" \
+  || bad "legacy-assessment: $LA_PLAN"
+
+# The chain must point at the existing workflows instead of copying their phases.
+grep -q 'legacy-onboarding' "$ROOT/.ai/workflows/legacy-assessment.yaml" \
+  && grep -q 'legacy-execution-plan' "$ROOT/.ai/workflows/legacy-assessment.yaml" \
+  && ! grep -q 'id: discovery' "$ROOT/.ai/workflows/legacy-assessment.yaml" \
+  && ! grep -q 'id: triage' "$ROOT/.ai/workflows/legacy-assessment.yaml" \
+  && ok "legacy-assessment does not copy onboarding or incident triage phases" \
+  || bad "legacy-assessment phase boundary drifted"
+
+grep -q 'schema_version: 1' "$ROOT/.ai/templates/execution-plan.md" \
+  && grep -q 'change_type' "$ROOT/.ai/templates/execution-plan.md" \
+  && grep -q 'optimization' "$ROOT/.ai/templates/modernization-plan.md" \
+  && grep -q '### Update' "$ROOT/.ai/templates/modernization-plan.md" \
+  && grep -q '### Optimization' "$ROOT/.ai/templates/modernization-plan.md" \
+  && grep -q 'optimization' "$ROOT/.ai/skills/classify-legacy-findings/SKILL.md" \
+  && ok "change types keep optimization apart from update" \
+  || bad "change-type templates drifted"
 
 SAMPLE="$ROOT/examples/legacy-execution-plan/execution-plan-fat-free-crm.md"
 SAMPLE_OUT="$(python3 - "$SAMPLE" <<'PY'
@@ -478,6 +521,8 @@ if not re.search(r"(?m)^approval: not_approved$", body):
     sys.exit("yaml approval")
 if not re.search(r"(?m)^  approved: false$", body):
     sys.exit("source approved flag")
+if re.search(r"(?m)^    change_type:", body):
+    sys.exit("sample execution plan must stay valid without change_type")
 stories = re.findall(r"(?m)^  - id: (US-\d+)\s*$", body)
 order = re.findall(r"(?m)^  - (US-\d+)\s*$", body)
 if not stories or set(stories) != set(order) or len(stories) != len(set(order)):

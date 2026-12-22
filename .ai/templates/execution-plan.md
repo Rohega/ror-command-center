@@ -39,9 +39,11 @@ Relative planning size for one reviewable change. Allowed values: 1, 2, 3, 5, 8.
 
 ## Epics
 
-| Epic | Outcome | Iteration | Depends on | Stories |
-|------|---------|-----------|------------|---------|
-| EPIC-01 | | ITER-01 | | |
+| Epic | Outcome | Iteration | Change type | Depends on | Stories |
+|------|---------|-----------|-------------|----------------|---------|
+| EPIC-01 | | ITER-01 | | | |
+
+`Change type` is one of `update`, `optimization`, `security`, `bugfix`, `debt` when the modernization plan has Findings by change type. Omit the column when it does not. An epic has one change type. `optimization` and `update` are not the same epic.
 
 ## Iterations
 
@@ -55,7 +57,9 @@ Iterations are a suggested grouping. A team may schedule one as a sprint, a mile
 
 ### US-001 [Title]
 
-**Epic:** EPIC-01 · **Iteration:** ITER-01 · **Estimate:** 3 · **Depends on:** none · **Blocked by:** none
+**Epic:** EPIC-01 · **Iteration:** ITER-01 · **Estimate:** 3 · **Change type:** update · **Depends on:** none · **Blocked by:** none
+
+Omit **Change type** when the source plan has no Findings by change type section. When it is present, it matches the epic and is one of `update`, `optimization`, `security`, `bugfix`, `debt`.
 
 As a [role], I want [action], so that [benefit].
 
@@ -97,6 +101,7 @@ The mapping below is for a person. This plan does not connect to a tracker.
 | Iteration `ITER-NN` | One timebox, milestone, or section. If the scheduling note names several timeboxes, create that many. |
 | Open question | An open item that blocks the stories listed on it. Do not answer it in the tracker import. |
 | `status: draft` | A draft label or holding area. Do not place those items on a committed board. |
+| `change_type` | A label or custom field with that token. Omit when the plan has no change type. Do not fold `optimization` into `update`. |
 
 Field names in Jira, Pivotal Tracker, Asana, and other tools: `docs/how-to/legacy-execution-plan.md`.
 
@@ -132,3 +137,5 @@ Key rules for the YAML:
 - `execution_order` lists every story id once.
 - `source.approved` is `true` only under the status rule in the skill.
 - When `source.approved` is `false`, `status` stays `draft` and `draft_notice` is the verbatim sentence.
+- `schema_version` stays `1`. `epics[].change_type` and `stories[].change_type` are optional. Omit both keys when the source has no Findings by change type section. Do not set them to null.
+- When the keys are present, each value is `update`, `optimization`, `security`, `bugfix`, or `debt`. A story's value equals its epic's value. An `optimization` story does not sit in an `update` epic.

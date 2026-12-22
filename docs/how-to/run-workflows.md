@@ -6,7 +6,7 @@
 process (idea → ship, deploy, legacy, incident) without inventing steps.
 **Goal:** Pick a workflow, preview it, run it on Cursor / Claude / `rorcc`, and
 know what “done” means at each gate.
-**Last updated:** 2026-09-20
+**Last updated:** 2026-12-22
 
 > Canonical YAML lives in `.ai/workflows/`. This page is the human how-to; agents
 > should still **read** the YAML for phase details. Runner rules:
@@ -39,6 +39,7 @@ know what “done” means at each gate.
 | Plan/execute an AWS release (security + rollback) | `aws-deployment` | `.ai/workflows/aws-deployment.yaml` |
 | Inherit a Rails app — document before changing behavior | `legacy-onboarding` | `.ai/workflows/legacy-onboarding.yaml` |
 | Turn that modernization plan into epics, stories, and an iteration order | `legacy-execution-plan` | `.ai/workflows/legacy-execution-plan.yaml` |
+| Do that whole legacy pass in one chain, including a Docker check on a copy | `legacy-assessment` | `.ai/workflows/legacy-assessment.yaml` |
 | Production breakage — triage → fix → release → postmortem | `production-incident` | `.ai/workflows/production-incident.yaml` |
 
 A one-line fix does **not** need a workflow. Use one skill + one agent
@@ -238,6 +239,7 @@ Phase **ids** (copy these into `--only` / `--skip`, never the labels):
 | `aws-deployment` | `planning`, `infrastructure-review`, `security-review`, `deployment`, `validation`, `rollback-strategy` |
 | `legacy-onboarding` | `discovery`, `inventory`, `risk-assessment`, `reverse-documentation`, `modernization-plan` |
 | `legacy-execution-plan` | `execution-plan` |
+| `legacy-assessment` | `scope-access`, `review`, `runtime-check`, `classification`, `modernization-plan`, `plan-approval`, `execution-plan` |
 | `production-incident` | `incident`, `triage`, `root-cause-analysis`, `fix`, `validation`, `release`, `postmortem` |
 
 `--plan` counts **in this kit’s tree** (no `app/models`, no Capistrano/nginx files):
@@ -248,6 +250,7 @@ Phase **ids** (copy these into `--only` / `--skip`, never the labels):
 | `aws-deployment` | 7 | 5 | `capistrano-review`, `nginx-puma-review` |
 | `legacy-onboarding` | 7 | 7 | — |
 | `legacy-execution-plan` | 1 | 1 | — |
+| `legacy-assessment` | 3 | 3 | — (four phases have no skill; the person or the AI does them) |
 | `production-incident` | 12 | 11 | `capistrano-review` |
 
 ---
@@ -345,6 +348,41 @@ a tracker: [legacy-execution-plan.md](legacy-execution-plan.md).
 
 ---
 
+## legacy-assessment
+
+**Phases:** Scope and Access → Review → Runtime Check → Classification → Modernization Plan → Plan Approval → Execution Plan
+
+Preview first: `rorcc workflow legacy-assessment --plan` (this kit: **3 / 3**).
+
+One chain over a **copy** of a legacy app. It does not change application
+behavior and does not create tracker issues. It does not edit
+`legacy-onboarding.yaml` or `legacy-execution-plan.yaml`.
+
+The CLI cannot call another workflow or run `legacy-up.sh`. Phases
+`scope-access`, `review`, `runtime-check`, and `plan-approval` print
+`selected: none`. The person or the AI does that work, then answers the gate.
+`review` runs `rorcc workflow legacy-onboarding --only discovery,inventory,risk-assessment,reverse-documentation`.
+`runtime-check` runs `lib/rorcc/docker-legacy/legacy-up.sh` (`setup`, `server`,
+`test`, `stop`) as in [legacy-app-docker.md](../runbooks/legacy-app-docker.md).
+
+| Phase | id | What runs | Gate |
+|-------|----|-----------|------|
+| Scope and Access | `scope-access` | No skill. Ask before reading the app. | Scope and access confirmed |
+| Review | `review` | No skill. The four review phases of `legacy-onboarding`. | Review finished, behavior unchanged |
+| Runtime Check | `runtime-check` | No skill. Docker on the copy. | Runtime report written |
+| Classification | `classification` | `classify-legacy-findings` | — |
+| Modernization Plan | `modernization-plan` | `create-architecture-plan` | — |
+| Plan Approval | `plan-approval` | No skill. Person sets Status. | Plan approved before any behavior change |
+| Execution Plan | `execution-plan` | `create-execution-plan` | Draft source stays a draft |
+
+Classification uses five change types. `optimization` and `update` stay apart
+in the modernization plan and in the execution plan. `change_type` is optional
+on the execution-plan schema (`schema_version` stays 1).
+
+How to run it, including Ruby 2.6 and a failed boot: [legacy-assessment.md](legacy-assessment.md).
+
+---
+
 ## production-incident
 
 **Phases:** Incident → Triage → RCA → Fix (`hotfix/*`) → Validation → Release → Postmortem
@@ -374,14 +412,14 @@ run, postmortem under `docs/incidents/postmortem-*.md`.
 | Symptom | Fix |
 |---------|-----|
 | `no .ai/ framework found` | `cd` into the cloned repo or the installed project |
-| `workflow not found` | Names include `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`, and `next-feature` |
+| `workflow not found` | Names include `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `legacy-assessment`, `production-incident`, and `next-feature` |
 | `workflow invalid` | Preflight failed (unknown skill/agent, bad `depends_on`). Read the `error:` lines; fix the YAML **before** running a model |
 | Phase `blocked` | A dependency was `skipped` / `failed` / `blocked`. Re-run the dependency, or use `--only` if you already did that work outside the runner |
 | Skill `omitted: … no matching paths` | Expected when those files do not exist. Need it anyway? `--full` |
 | `--auto` still asks a question | That is a **gate**. Type `y` only if the gate text is actually satisfied |
 | Agent skips gates (Cursor) | Remind: “stop after each phase; wait for approval” |
 | Two specialists disagree on the API | Do not run backend + frontend in parallel until the ADR exists |
-| Unsure which workflow | New work → `new-feature`; inherited app → `legacy-onboarding`; modernization plan → backlog → `legacy-execution-plan`; outage → `production-incident`; release only → `aws-deployment` |
+| Unsure which workflow | New work → `new-feature`; inherited app, full pass on a copy → `legacy-assessment`; document only → `legacy-onboarding`; modernization plan → backlog → `legacy-execution-plan`; outage → `production-incident`; release only → `aws-deployment` |
 
 ---
 
@@ -418,6 +456,7 @@ rorcc workflow new-feature --only development,testing
 | `aws-deployment` | Release AWS con seguridad y rollback |
 | `legacy-onboarding` | App Rails heredada — documentar antes de cambiar conducta |
 | `legacy-execution-plan` | Plan de modernización → épicas, historias e iteraciones, sin tracker |
+| `legacy-assessment` | Esa pasada completa, más Docker sobre una copia y clasificación por tipo de cambio |
 | `production-incident` | Incidente en producción |
 
 - Si hay `skills:`, el CLI **no** abre chats extra de `agents:` (evita pagar dos veces).
@@ -442,6 +481,7 @@ rorcc workflow new-feature --only development,testing
 | `aws-deployment` | 7 | 5 | `capistrano-review`, `nginx-puma-review` |
 | `legacy-onboarding` | 7 | 7 | — |
 | `legacy-execution-plan` | 1 | 1 | — |
+| `legacy-assessment` | 3 | 3 | — (cuatro fases sin habilidad) |
 | `production-incident` | 12 | 11 | `capistrano-review` |
 
 | Síntoma | Qué hacer |

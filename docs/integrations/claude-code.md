@@ -61,6 +61,7 @@ Adapters under `.claude/skills/`. Canonical bodies stay in `.ai/skills/`.
 | `/record-user-demo` | `record-user-demo` |
 | `/reverse-document-legacy` | `reverse-document-legacy` |
 | `/tech-debt-analysis` | `tech-debt-analysis` |
+| `/classify-legacy-findings` | `classify-legacy-findings` |
 | `/aws-deploy-plan` | `aws-deploy-plan` |
 | `/capistrano-review` | `capistrano-review` |
 | `/nginx-puma-review` | `nginx-puma-review` |

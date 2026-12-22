@@ -91,6 +91,7 @@ and do not invent omitted ones. Available workflows:
 - AWS deployment → `.ai/workflows/aws-deployment.yaml`
 - Legacy onboarding → `.ai/workflows/legacy-onboarding.yaml`
 - Legacy execution plan (optional follow-on) → `.ai/workflows/legacy-execution-plan.yaml`
+- Legacy assessment (read-only chain of the two above, plus a Docker check and change-type classification) → `.ai/workflows/legacy-assessment.yaml`
 - Production incident → `.ai/workflows/production-incident.yaml`
 
 ## Invoke the skills

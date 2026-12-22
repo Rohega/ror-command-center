@@ -3,7 +3,7 @@
 **Audience:** Contributors changing the CLI runner.  
 **Humans running a workflow:** [docs/how-to/run-workflows.md](../how-to/run-workflows.md).  
 **Rules:** [`.ai/standards/orchestration.md`](../../.ai/standards/orchestration.md).  
-**Last updated:** 2026-10-03
+**Last updated:** 2026-12-22
 
 ## What it does
 
@@ -81,7 +81,7 @@ Tests: `tests/smoke.sh`, `tests/verification-loop.sh`, `tests/workflow-resume.sh
 | Output | Cause | Recovery |
 |--------|-------|----------|
 | `no .ai/ framework found` | CWD has no `.ai/` | `cd` to the clone or installed project |
-| `workflow not found` | Name is not a workflow YAML file | Use `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `production-incident`, or `next-feature` |
+| `workflow not found` | Name is not a workflow YAML file | Use `new-feature`, `aws-deployment`, `legacy-onboarding`, `legacy-execution-plan`, `legacy-assessment`, `production-incident`, or `next-feature` |
 | `workflow invalid` + `error:` lines | Duplicate ids, unknown skill/agent, bad `depends_on` | Fix YAML; **no** LLM was called |
 | Phase `blocked` | A dependency is `skipped` / `failed` / `blocked` | Re-run the dependency, or `--only` if that work already exists |
 | Skill `omitted: … no matching paths` | Contextual review, files missing | Expected. `--full` to force |
